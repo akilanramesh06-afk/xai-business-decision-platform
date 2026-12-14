@@ -1,0 +1,143 @@
+# XAI Business Decision Platform - Development Journal
+
+This journal records work discussed in the project conversation. Items marked pending still need to be run or confirmed locally. Do not mark planned work as completed until its output has been checked.
+
+## Day 1 - Project foundation and dataset inspection
+
+### What I learned
+- Descriptive analytics: what happened?
+- Diagnostic analytics: why did it happen?
+- Predictive analytics: what might happen?
+- Prescriptive analytics: what should we do?
+- Business Intelligence (BI) focuses on reporting and monitoring performance. Business Analytics uses analysis to understand patterns, investigate causes, predict outcomes, and support decisions.
+- Business questions must be answerable from the available data.
+
+### What I built or inspected
+- Created the project folder structure and Python virtual environment.
+- Set up the Git repository and installed core Python data-analysis libraries.
+- Created and used `notebooks/01_dataset_inspection.ipynb`.
+- Loaded `Sample - Superstore.csv` using Pandas with `encoding="cp1252"`.
+- Observed 9,994 rows and 21 columns.
+- Confirmed the presence of `Order Date`, `Region`, `Product Name`, `Category`, `Sales`, and `Profit`.
+- Drafted the project definition and initial architecture.
+
+### Problem statement
+This project aims to develop an Explainable AI Business Decision Support Platform for regional sales managers at a retail company. It will analyse historical sales data to identify business performance, explain factors affecting profitability, and forecast future monthly sales. The platform will provide understandable, data-driven insights to support better business decisions.
+
+### Business questions
+1. What are the total sales? (Descriptive)
+2. What is the total profit? (Descriptive)
+3. Which product category generates the highest sales? (Descriptive)
+4. Which region generates the highest sales? (Descriptive)
+5. What will monthly sales look like in upcoming months? (Predictive, must-have)
+6. Which transactions are likely to generate a loss? (Classification, stretch goal)
+7. What factors contribute to low or negative profit? (Diagnostic)
+8. Which region and category combinations have high sales but low profit and need review? (Prescriptive)
+
+### Dataset limitations and decisions
+- The dataset has no inventory or stock columns, so inventory-level and stock-allocation claims are out of scope.
+- Monetary values are in US dollars (USD).
+- The dataset redistribution licence still needs to be checked before committing raw or derived data.
+
+### Errors encountered
+- No blocking setup error was confirmed in the conversation.
+- A CSV loading/encoding issue was addressed by loading the Superstore CSV with `encoding="cp1252"`.
+
+### What to revise or verify
+- Verify the date range, missing values, duplicate rows, and data types.
+- Check the dataset licence.
+- Confirm that the architecture and journal files are copied into the local repository and committed.
+
+### Interview questions I can answer
+- What is the difference between descriptive, diagnostic, predictive, and prescriptive analytics?
+- Why is inventory allocation not supported by this dataset?
+- Why is monthly sales forecasting the must-have predictive task, while loss prediction is a stretch classification task?
+
+## Day 2 - Python fundamentals
+
+### Planned exercise
+- Rewrite the Task 4 loop from memory.
+- Explain the `KeyError` case aloud.
+
+### Status
+The independent solution and its output have not been recorded in the conversation. Add the code summary, test result, and any errors after completing the exercise.
+
+### What I learned
+_To be completed after the independent exercise._
+
+### Errors encountered
+_Record exact messages, or write "None" if no errors occurred._
+
+### What to revise
+_To be completed after reviewing the exercise._
+
+### Interview questions I can answer
+_To be completed after the exercise._
+
+## Day 3 - NumPy and Pandas
+
+### Notebook corrections discussed
+- Define `summary_by` before cells that call it.
+- Move the float-formatting cell near the top.
+- Use `.head(1)` to display the lowest-margin result after sorting in ascending order.
+- Print the Discount `count`, `sum`, and `mean` summary table.
+- Restart the kernel and run all cells from top to bottom.
+- Rewrite one `groupby` operation from memory.
+
+### Status
+Verify the corrections and successful Restart & Run All locally. Record the independent `groupby` exercise after completing it.
+
+### What I learned
+_To be completed after verification._
+
+### Errors encountered
+_Record exact error messages and fixes._
+
+### What to revise
+_To be completed after verification._
+
+### Interview questions I can answer
+_To be completed after verification._
+
+## Day 4 - Data cleaning
+
+### Planned validation
+- Run `python src/clean.py` from the project root.
+- Run the script again from inside `src/` to test path handling.
+- Compare the script-generated CSV with the notebook-generated CSV.
+- Inspect `pd.crosstab(df["Ship Mode"], df["Shipping_Days"])`.
+- Write `reports/data_cleaning_report.md` with issue, count, decision, and reason.
+- Document the identical-looking duplicate pair and the decision to keep it, if confirmed by the actual checks.
+- Generate pinned dependencies using `python -m pip freeze > requirements.txt` from the activated project virtual environment.
+- Verify the dataset licence and decide whether raw and derived CSV files may be committed.
+- Answer the cleaning checkpoint questions.
+
+### Expected result to verify
+The earlier prediction was a cleaned dataset shape of `(9994, 29)` and zero validation violations. This is not a verified result. Replace it with the actual script output.
+
+### Checkpoint answers
+1. **Why flag extreme values instead of deleting them?** Extreme values may be genuine business events, such as unusually large orders or high discounts. Deleting them without investigation can remove important information and distort the analysis. Flag them first, inspect their context, and only remove or correct values when there is a defensible reason.
+2. **How does a business-key duplicate check differ from a full-row duplicate check?** A full-row check identifies records where every column matches. A business-key check identifies records sharing fields that should identify a business event, such as an order-line identifier. Two rows can share a business key while differing in other fields, so the checks answer different questions. The chosen business key must be justified by the dataset structure.
+
+### Status
+Do not mark Day 4 complete until script outputs, path tests, CSV comparison, report, pinned requirements, licence decision, and journal entry have been verified.
+
+### Errors encountered
+_Add exact error messages and fixes._
+
+### What I learned
+_Add after completing the checks._
+
+### What to revise
+_Add after completing the checks._
+
+### Interview questions I can answer
+_Add after completing the checks._
+
+## Ongoing project habits
+
+- Make one meaningful Git commit per day.
+- Update this journal daily.
+- Record exact errors and fixes.
+- Do not commit `.env`, credentials, virtual environments, or unapproved datasets.
+- Update the progress tracker only after verifying each task.
