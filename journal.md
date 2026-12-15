@@ -141,3 +141,53 @@ _Add after completing the checks._
 - Record exact errors and fixes.
 - Do not commit `.env`, credentials, virtual environments, or unapproved datasets.
 - Update the progress tracker only after verifying each task.
+## Day 5: MySQL Database Integration
+
+### Objective
+Integrate the cleaned Superstore dataset with MySQL and prepare the database for business analysis using SQL.
+
+### Tasks Completed
+
+1. Verified that MySQL Server and MySQL Workbench were installed and configured.
+2. Created the database `superstore_db`.
+3. Created the `sales` table with 28 columns using appropriate SQL data types.
+4. Developed a Python script (`src/load_to_mysql.py`) to import the cleaned dataset into MySQL.
+5. Used Pandas, SQLAlchemy, PyMySQL and python-dotenv for database integration.
+6. Removed the redundant `Order_Month` column before importing the dataset.
+7. Converted column names into snake_case and handled date, postal code and Boolean flag data types.
+8. Successfully imported the cleaned Superstore dataset into MySQL.
+
+### Database Verification
+
+| Metric | Verified Result |
+|---|---:|
+| Total records | 9,994 |
+| Total sales | 2,297,200.86 |
+| Loss-making records | 1,871 |
+
+The SQL verification results matched the expected Pandas results, confirming that the dataset was imported successfully.
+
+### Technical Concepts Learned
+
+- Creating databases and tables using MySQL.
+- SQL data types such as INT, VARCHAR, DATE, DECIMAL and TINYINT.
+- Connecting Python to MySQL using SQLAlchemy and PyMySQL.
+- Loading environment variables securely using python-dotenv.
+- Importing Pandas DataFrames into MySQL using `to_sql()`.
+- Verifying imported records using SQL aggregate functions.
+
+### Challenges Faced
+
+- Encountered a CSV encoding error while reading the cleaned dataset.
+- Resolved the immediate decoding issue by changing the encoding to `latin1`.
+- Encountered a warning about deprecated integer display width and an existing-table message in MySQL. Verified the existing table rather than recreating it.
+
+### Current Status
+
+**Completed:** MySQL database setup, table creation, Python integration and dataset import.
+
+**Next:** Execute SQL business analysis queries to evaluate sales, profitability, regional performance, product performance and discount patterns.
+
+### Key Learning
+
+Successfully connected Python-based data cleaning with a relational database. This establishes the SQL data layer required for the Explainable AI Business Decision Support Platform.

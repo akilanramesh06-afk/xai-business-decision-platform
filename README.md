@@ -68,3 +68,23 @@ Days 1-4 cover project setup, dataset inspection, Python practice, Pandas analys
 Next: finish and validate cleaning, then proceed to exploratory data analysis (EDA), SQL integration, monthly sales forecasting, explainability, and the Streamlit application.
 
 Forecasting, SHAP explanations, SQL integration, dashboards, and the Streamlit application are planned work, not completed features.
+
+## MySQL Database Setup and Data Import
+
+Follow this execution order when setting up the MySQL database:
+
+1. Open MySQL Workbench and connect to the local MySQL Server.
+2. Open `sql/day5_queries.sql`.
+3. Execute the database creation and `CREATE TABLE sales` statements (Task 2).
+4. Confirm that the `sales` table exists using `SHOW TABLES;`.
+5. Configure the database credentials in the root `.env` file using `.env.example` as a reference.
+6. Activate the Python virtual environment and install the required dependencies.
+7. Run the Python loader:
+
+   ```bash
+   python src/load_to_mysql.py
+   ```
+
+8. Verify the imported records using the SQL verification queries.
+
+**Important:** Create the `sales` table before running the Python loader. The loader inserts records into the existing table and does not create the schema.
