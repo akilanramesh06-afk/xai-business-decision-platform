@@ -191,3 +191,38 @@ The SQL verification results matched the expected Pandas results, confirming tha
 ### Key Learning
 
 Successfully connected Python-based data cleaning with a relational database. This establishes the SQL data layer required for the Explainable AI Business Decision Support Platform.
+
+## Day 6 – Database Normalisation and Business SQL Analysis
+
+### Objective
+Normalise the Superstore database into relational tables and perform business analysis using advanced SQL queries.
+
+### Tasks completed
+- Investigated key dependencies before normalisation.
+- Created four tables: `customers`, `products`, `orders`, and `order_items`.
+- Populated the tables using the original `sales` table.
+- Verified foreign key relationships and record counts.
+- Reconciled transaction counts, total sales and total profit.
+- Completed eight business analysis queries.
+
+### Validation
+- Original transaction rows: 9,994
+- Normalised transaction rows: 9,994
+- Total sales: 2,297,200.86
+- Total profit: 286,397.02
+- Missing product references: 0
+- Missing order references: 0
+
+### Business insights
+- West region generated the highest sales and profit.
+- Central region had the lowest regional profit margin.
+- Tables, Bookcases and Supplies were loss-making sub-categories.
+- Canon imageCLASS 2200 was the highest-profit product in the dataset's top-selling product list.
+- November 2017 recorded the highest monthly sales.
+- The running total reached 2,297,200.86 by December 2017.
+
+### SQL concepts learned
+CTEs, joins, foreign keys, window functions, LAG(), ROW_NUMBER(), PARTITION BY, EXISTS, NOT EXISTS, CASE, and cumulative aggregation.
+
+### Outcome
+Successfully normalised the Superstore database without losing transaction records or changing financial totals. Completed eight analytical SQL queries to support business decision-making.
