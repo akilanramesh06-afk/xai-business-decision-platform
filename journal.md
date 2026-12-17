@@ -226,3 +226,96 @@ CTEs, joins, foreign keys, window functions, LAG(), ROW_NUMBER(), PARTITION BY, 
 
 ### Outcome
 Successfully normalised the Superstore database without losing transaction records or changing financial totals. Completed eight analytical SQL queries to support business decision-making.
+## Day 7 – Exploratory Data Analysis and Business Insights
+
+### Objective
+Perform exploratory data analysis (EDA) on the cleaned Superstore dataset to understand sales patterns, profitability, discount behaviour, seasonal trends, regional performance, and the impact of outliers.
+
+### Tasks Completed
+
+1. **Descriptive Statistics**
+   - Calculated mean, median, mode, standard deviation, minimum, maximum, IQR, and skewness for Sales, Profit, Discount, and Quantity.
+   - Identified significant right-skewness in Sales and Profit distributions.
+
+2. **Distribution Analysis**
+   - Created histograms for Sales and Profit.
+   - Applied `np.log1p()` to Sales to reduce right-skewness and improve distribution visibility.
+   - Examined Profit separately because it contains negative values.
+
+3. **Correlation Analysis**
+   - Calculated Pearson and Spearman correlations.
+   - Compared linear and rank-based relationships between Discount, Sales, and Profit.
+
+4. **Discount Analysis**
+   - Grouped transactions into discount bands.
+   - Calculated loss rates for each discount band.
+   - Created a sub-category versus discount-band crosstab.
+   - Investigated discount and loss relationships within Binders, Tables, Phones, and Paper.
+
+5. **Seasonality and Trend Analysis**
+   - Created a Year × Month sales pivot table.
+   - Analysed Q4 and September–December sales contributions.
+   - Calculated year-over-year growth and three-month rolling averages.
+   - Compared annual sales growth, profit growth, and profit margins.
+
+6. **Sales and Profit Concentration**
+   - Performed Pareto analysis for products and customers.
+   - Investigated the concentration of sales and profit among top contributors.
+   - Identified loss-making products and customers.
+
+7. **Regional Analysis**
+   - Compared profit margins across regions and product categories.
+   - Investigated Central region's low profitability.
+   - Compared Central and West discount levels and category sales mix.
+   - Identified Illinois and Texas as major contributors to Central's losses.
+
+8. **Outlier Impact Analysis**
+   - Compared profitability with and without extreme-value transactions.
+   - Examined the effect of removing the top and bottom 1% of Profit values.
+   - Evaluated how extreme transactions influence overall profit margins.
+
+9. **Business Findings**
+   - Prepared five evidence-based findings covering discount-related losses, sales and profit growth, regional profitability, outlier impact, and transaction distribution.
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Total transactions | 9,994 |
+| Total sales | 2,297,200.86 |
+| Total profit | 286,397.02 |
+| Overall profit margin | 12.47% |
+| Average sales per transaction | 229.86 |
+| Median sales per transaction | 54.49 |
+| Central region profit margin | 7.92% |
+| West region profit margin | 14.94% |
+| Highest discount-band loss rate | 100% |
+| 2017 sales growth | 20.36% |
+| 2017 profit growth | 14.24% |
+
+### Important Business Insights
+
+- Higher discount bands showed a strong association with transaction losses.
+- Central region had a significantly lower profit margin than West.
+- Sales growth exceeded profit growth in 2017, indicating pressure on profitability.
+- Q4 contributed approximately 37–39% of annual sales.
+- Extreme-value transactions significantly affected reported profit and profit margin.
+- Median Sales provided a more representative measure of a typical transaction than mean Sales.
+
+### Python Concepts Practised
+
+- Pandas grouping, aggregation, pivot tables, and crosstabs.
+- NumPy transformations and numerical calculations.
+- Matplotlib and Seaborn visualisations.
+- Pearson and Spearman correlation.
+- Time-series analysis and rolling averages.
+- Pareto analysis and outlier detection.
+- Business interpretation of statistical results.
+
+### Outcome
+
+Completed all nine Day 7 exploratory data analysis tasks and prepared five evidence-based business findings. Developed a better understanding of the factors influencing retail profitability and identified areas requiring further investigation.
+
+### Next Step
+
+Proceed to the next project stage: connect Python with MySQL, retrieve analytical data using SQL queries, validate Python results against database results, and prepare datasets for Power BI.
