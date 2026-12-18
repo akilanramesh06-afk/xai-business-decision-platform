@@ -319,3 +319,92 @@ Completed all nine Day 7 exploratory data analysis tasks and prepared five evide
 ### Next Step
 
 Proceed to the next project stage: connect Python with MySQL, retrieve analytical data using SQL queries, validate Python results against database results, and prepare datasets for Power BI.
+## Day 8 – Data Visualisation and Reusable Chart Functions
+
+### Objective
+Transform the findings from Day 7 exploratory data analysis into clear, manager-friendly visualisations. Develop reusable chart functions to generate consistent business visualisations and save them for project documentation and future dashboard development.
+
+### Tasks Completed
+
+1. **Project Setup**
+   - Created `notebooks/day8_visualisation.ipynb`.
+   - Loaded the cleaned Superstore dataset containing 9,994 records and 29 columns.
+   - Configured Seaborn and Matplotlib visualisation styles.
+   - Established a consistent colour scheme for loss-making and positive results.
+   - Created the `reports/figures/` directory.
+
+2. **Discount vs Loss Rate**
+   - Created a bar chart showing loss rates across None, Low, Mid, and High discount bands.
+   - Created a second chart comparing discount-related losses across Binders, Phones, and Tables.
+   - Identified a strong association between higher discount levels and transaction losses.
+
+3. **Sales Seasonality**
+   - Created a multi-line chart comparing monthly sales across 2014–2017.
+   - Highlighted November and December to communicate seasonal sales patterns.
+   - Identified November 2017 as the highest-sales month, with sales of 118,447.82.
+   - Observed that Q4 contributes approximately 37–39% of annual sales.
+
+4. **Sub-category Profitability**
+   - Created a sorted horizontal bar chart showing profit margins across all 17 sub-categories.
+   - Highlighted loss-making sub-categories in red.
+   - Identified Tables (-8.56%), Bookcases (-3.02%), and Supplies (-2.55%) as loss-making sub-categories.
+
+5. **Central Region Profitability**
+   - Created a horizontal bar chart comparing profit margins across all 13 Central region states.
+   - Highlighted Illinois and Texas as major contributors to regional losses.
+   - Compared their profit margins and average discount levels.
+   - Illinois recorded a -15.73% margin with a 39% average discount, while Texas recorded a -15.12% margin with a 37% average discount.
+
+6. **Product Sales Concentration**
+   - Created a Pareto curve showing cumulative sales contribution by product.
+   - Identified that 423 products, representing approximately 22.33% of the 1,894 unique products, generate 80% of total sales.
+   - Highlighted the concentration of revenue among a relatively small group of products.
+
+7. **Reusable Visualisation Functions**
+   - Created `src/visualise.py`.
+   - Implemented reusable functions for all five chart topics, including the additional sub-category discount comparison.
+   - Tested the functions by importing them into the Day 8 notebook.
+   - Successfully regenerated all six chart images through the reusable functions.
+
+### Generated Outputs
+
+Notebook:
+- `notebooks/day8_visualisation.ipynb`
+
+Python module:
+- `src/visualise.py`
+
+Chart images:
+- `reports/figures/chart1_discount_loss_rate.png`
+- `reports/figures/chart1b_subcategory_discount_loss.png`
+- `reports/figures/chart2_sales_seasonality.png`
+- `reports/figures/chart3_subcategory_profitability.png`
+- `reports/figures/chart4_central_state_profitability.png`
+- `reports/figures/chart5_product_pareto.png`
+
+### Key Business Insights
+
+- Higher discount levels are strongly associated with increased transaction losses.
+- Sales activity is stronger towards the end of the year, particularly in November.
+- Tables, Bookcases, and Supplies generate negative profit margins.
+- Illinois and Texas have significantly negative profit margins within Central region.
+- Approximately 22.33% of products generate 80% of total sales.
+
+### Python Concepts and Tools Practised
+
+- Matplotlib figure and axes management.
+- Seaborn bar plots and line plots.
+- Horizontal bar charts and annotations.
+- Pareto analysis and cumulative percentages.
+- Pandas aggregation and sorting.
+- Reusable Python functions and module imports.
+- Python module reloading using `importlib`.
+- Saving high-resolution visualisations using `savefig()`.
+
+### Outcome
+
+Successfully transformed the Day 7 analytical findings into six business-oriented chart images. Developed and tested reusable visualisation functions in `src/visualise.py`, making the chart generation process easier to maintain and reuse.
+
+### Next Step
+
+Integrate the generated visualisations into the project documentation and proceed towards Python–MySQL analytical integration and preparation of datasets for Power BI.
