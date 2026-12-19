@@ -408,3 +408,148 @@ Successfully transformed the Day 7 analytical findings into six business-oriente
 ### Next Step
 
 Integrate the generated visualisations into the project documentation and proceed towards Python–MySQL analytical integration and preparation of datasets for Power BI.
+## Day 9 – Power BI Integration and Data Modelling
+
+### Objective
+Connect the existing MySQL database to Power BI, prepare the normalized tables using Power Query, build relationships between tables, create a Calendar table, and validate Power BI results against the original MySQL analytical results.
+
+### Tasks Completed
+
+#### 1. MySQL Database Connection
+- Connected Power BI Desktop to the MySQL database `superstore_db`.
+- Used Database authentication with the MySQL credentials.
+- Installed/configured the MySQL Connector/NET required for the connection.
+- Imported the four normalized tables:
+  - `customers`
+  - `products`
+  - `orders`
+  - `order_items`
+
+#### 2. Power Query Data Transformation
+Renamed the imported queries:
+
+- `dim_customers`
+- `dim_products`
+- `dim_orders`
+- `fact_order_items`
+
+Performed data preparation:
+- Removed unnecessary nested table columns.
+- Set appropriate data types for identifiers, dates, quantities, discounts, and financial values.
+- Kept Postal Code as Text.
+- Set Sales and Profit as Fixed Decimal Number.
+- Enabled Column Quality, Column Distribution, and Column Profile.
+- Switched profiling to the entire dataset.
+- Checked for errors, empty values, and duplicate key values.
+
+#### 3. Data Model and Relationships
+
+Created three primary relationships:
+
+| One-side table | Many-side table | Relationship key |
+|---|---|---|
+| dim_customers | dim_orders | customer_id |
+| dim_orders | fact_order_items | order_id |
+| dim_products | fact_order_items | product_key |
+
+All three relationships use:
+- One-to-many cardinality.
+- Single-direction cross-filtering.
+- Active relationships.
+
+#### 4. Calendar Table
+
+Created a calculated Calendar table using DAX and the CALENDAR function.
+
+Added the following columns:
+- Date
+- Year
+- Month_Number
+- Month_Name
+- Quarter
+
+Additional configuration:
+- Marked Calendar as a Date table.
+- Sorted Month_Name by Month_Number.
+- Created an active one-to-many relationship between Calendar[Date] and dim_orders[order_date].
+- Kept order_date as the active date relationship rather than creating a second active relationship for ship_date.
+
+#### 5. Model Organisation
+
+- Hid technical identifier columns from Report view.
+- Kept relationship keys available internally for model filtering.
+- Set the State geographic data category.
+- Reviewed the overall model structure.
+
+The model follows a normalized, snowflake-style structure, with customer and date information connected through the orders table and products connected directly to the transaction fact table.
+
+#### 6. Data Reconciliation Against MySQL
+
+Validated Power BI results against the existing MySQL analytical outputs.
+
+**Overall reconciliation**
+
+| Metric | Power BI Result |
+|---|---:|
+| Transaction count | 9,994 |
+| Total Sales | 2,297,200.86 |
+| Total Profit | 286,397.02 |
+
+**Regional Sales**
+
+| Region | Sales |
+|---|---:|
+| Central | 501,239.89 |
+| East | 678,781.24 |
+| South | 391,721.91 |
+| West | 725,457.82 |
+
+**Sales by Customer Segment**
+
+| Segment | Sales |
+|---|---:|
+| Consumer | 1,161,401.35 |
+| Corporate | 706,146.37 |
+| Home Office | 429,653.15 |
+
+**Sales by Year**
+
+| Year | Sales |
+|---|---:|
+| 2014 | 484,247.50 |
+| 2015 | 470,532.51 |
+| 2016 | 609,205.60 |
+| 2017 | 733,215.26 |
+
+**Category Profit Margins**
+
+| Category | Profit Margin |
+|---|---:|
+| Furniture | 2.49% |
+| Office Supplies | 17.04% |
+| Technology | 17.40% |
+
+All six reconciliation checks matched the expected MySQL results.
+
+### Key Concepts Learned
+
+- Connecting Power BI to MySQL.
+- Power Query data transformation.
+- Column profiling and data quality validation.
+- Data types and fixed decimal numbers.
+- Primary keys and foreign keys.
+- One-to-many relationships.
+- Single-direction cross-filtering.
+- Date dimension creation using DAX.
+- Calendar tables and month sorting.
+- Fact and dimension tables.
+- Data reconciliation between SQL and Power BI.
+- Understanding normalized and snowflake-style schemas.
+
+### Outcome
+
+Successfully integrated the normalized MySQL database with Power BI and established a working five-table analytical model, including the Calendar table. Verified transaction counts, total financial values, regional sales, customer segment sales, yearly sales, and category profitability against the MySQL results.
+
+### Next Step
+
+Proceed to DAX-based analytical measures, including Total Sales, Total Profit, Profit Margin, Total Orders, and Year-over-Year Growth. Use these measures to develop an interactive business performance dashboard in Power BI.
