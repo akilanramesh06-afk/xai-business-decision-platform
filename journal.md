@@ -553,3 +553,120 @@ Successfully integrated the normalized MySQL database with Power BI and establis
 ### Next Step
 
 Proceed to DAX-based analytical measures, including Total Sales, Total Profit, Profit Margin, Total Orders, and Year-over-Year Growth. Use these measures to develop an interactive business performance dashboard in Power BI.
+## Day 10 – Power BI Measures and Dashboard Validation
+
+### Objective
+Create reusable DAX measures in Power BI, build KPI cards and validate the dashboard against the previously calculated Python and MySQL results.
+
+### Tasks Completed
+
+**1. Created a dedicated Measures table**
+
+Organised DAX measures into folders:
+- Sales
+- Profit
+- Loss
+- Regional
+- Time
+
+**2. Created DAX measures**
+
+Implemented the following measures:
+
+- Total Sales
+- Total Profit
+- Total Quantity
+- Transactions
+- Total Orders
+- Average Order Value
+- Profit Margin %
+- Average Discount
+- Loss Transactions
+- Loss Rate %
+- Total Loss Amount
+- Central Sales
+- Sales Share %
+- Sales YTD
+- Sales PY
+- YoY Growth %
+
+**3. Built KPI Cards**
+
+Created cards to display:
+- Total Transactions
+- Total Orders
+- Total Sales
+- Total Profit
+- Profit Margin
+- Loss Transactions
+- Loss Rate
+- Average Order Value
+- Average Discount
+- Central Sales
+
+**4. Validated Business Metrics**
+
+Compared Power BI results with the previously calculated Python and SQL results.
+
+| Metric | Validated Value |
+|---|---:|
+| Transactions | 9,994 |
+| Total Orders | 5,009 |
+| Total Sales | ₹2,297,200.86 |
+| Total Profit | ₹286,397.02 |
+| Average Order Value | ₹458.61 |
+| Loss Transactions | 1,871 |
+| Loss Rate | 18.72% |
+| Average Discount | 15.6% |
+| Central Sales | ₹501,239.89 |
+| West Sales Share | 31.58% |
+| Overall Profit Margin | 12.47% |
+
+**5. Regional and Category Analysis**
+
+Created a matrix visual showing:
+- Sales by region and category.
+- Profit by region and category.
+- Profit margin by region and category.
+- Year-wise regional performance.
+
+Confirmed that Central has the lowest regional profit margin at 7.92%, while West has the highest at 14.94%.
+
+**6. Time Intelligence Measures**
+
+Created and tested:
+- Sales YTD
+- Sales PY
+- YoY Growth %
+
+Validated annual sales growth:
+- 2015: -2.83%
+- 2016: +29.47%
+- 2017: +20.36%
+
+**7. Calendar Table Improvement**
+
+Added a `Year-Month` calculated column to the Calendar table.
+
+Created a `YearMonthSort` numeric column to ensure chronological sorting of monthly labels and hid the helper column from Report View.
+
+### Concepts Learned
+
+- DAX measures and calculated columns.
+- CALCULATE and DIVIDE functions.
+- DISTINCTCOUNT and AVERAGE.
+- Time intelligence functions such as TOTALYTD.
+- Previous-year calculations and year-over-year growth.
+- Sorting date labels chronologically.
+- KPI cards and matrix visuals.
+- Cross-validating Power BI results against SQL and Python.
+
+### Outcome
+
+Successfully created and validated the core Power BI business measures and KPI dashboard. The dashboard reconciles with the previously established dataset totals and analytical results.
+
+### Next Steps
+
+- Create a monthly sales trend line chart using Year-Month.
+- Analyse monthly sales patterns and seasonality.
+- Improve dashboard layout and interactivity.
