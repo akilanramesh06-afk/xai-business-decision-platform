@@ -670,3 +670,49 @@ Successfully created and validated the core Power BI business measures and KPI d
 - Create a monthly sales trend line chart using Year-Month.
 - Analyse monthly sales patterns and seasonality.
 - Improve dashboard layout and interactivity.
+# Day 11 – Power BI Dashboard Refinement and Validation
+
+## Objective
+Validate the Power BI dashboard against the original dataset and improve the visual presentation, readability and accuracy of the business insights.
+
+## Tasks Completed
+
+### 1. Database Encoding Correction
+- Identified character encoding corruption in customer and product names.
+- Corrected the cleaned CSV export to use UTF-8 with BOM (`utf-8-sig`).
+- Configured the SQLAlchemy MySQL connection to use `utf8mb4`.
+- Re-imported the corrected records into the MySQL `sales` table.
+- Repaired the corrupted product name in the normalized `products` table while preserving the existing product key.
+- Verified that special characters such as `ü`, `“` and `”` display correctly in MySQL and Power BI.
+- Created backup tables before modifying existing database records.
+
+### 2. Power BI KPI Validation
+Compared the Power BI measures against the validated dataset and MySQL results.
+
+| Metric | Validated Value |
+|---|---:|
+| Transactions | 9,994 |
+| Total Sales | $2,297,200.86 |
+| Total Profit | $286,397.02 |
+| Profit Margin | 12.47% |
+
+All four measures matched the expected results.
+
+### 3. Dashboard Visual Refinement
+- Started refining the Executive Summary page.
+- Changed the Monthly Sales Trend chart interpolation type from Smooth to Linear to avoid unnecessary curve smoothing.
+- Planned improvements to KPI card alignment and chart sizing.
+
+## Remaining Tasks
+1. Arrange the six main KPI cards in one horizontal row.
+2. Widen the Monthly Sales Trend chart and position the Category Profit Margin chart beside it.
+3. Convert the YoY Growth chart into a column chart with data labels.
+4. Correct profit colour formatting in the Product Analysis page.
+5. Enlarge the Discount Band × Subcategory matrix.
+6. Sort the Product Details table by Profit in ascending order.
+7. Add Average Discount to the Central State Profitability chart tooltip.
+8. Correct the Regional Sales chart title.
+9. Perform final dashboard testing and export the report.
+
+## Outcome
+The database encoding issue was resolved, and the Power BI financial measures were successfully reconciled with the original dataset. Dashboard visual refinement has started, with further improvements remaining.

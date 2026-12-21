@@ -38,7 +38,7 @@ print("Loading cleaned dataset...")
 
 df = pd.read_csv(
     CLEAN_FILE,
-    encoding="utf-8",
+    encoding="utf-8-sig",
     dtype={"Postal Code": "string"}
 )
 
@@ -149,7 +149,10 @@ connection_url = URL.create(
     database=os.getenv("DB_NAME")
 )
 
-engine = create_engine(connection_url)
+engine = create_engine(
+    connection_url,
+    connect_args={"charset": "utf8mb4"}
+)
 
 
 # --------------------------------------------------

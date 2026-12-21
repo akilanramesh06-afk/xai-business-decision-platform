@@ -206,7 +206,7 @@ def save_clean(df, path=CLEAN_PATH):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=False, encoding="utf-8-sig")
 
     print(f"Cleaned dataset saved to: {path}")
 
