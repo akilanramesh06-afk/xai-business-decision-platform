@@ -716,3 +716,107 @@ All four measures matched the expected results.
 
 ## Outcome
 The database encoding issue was resolved, and the Power BI financial measures were successfully reconciled with the original dataset. Dashboard visual refinement has started, with further improvements remaining.
+# Day 12 – Machine Learning Baseline Forecasting
+
+## Objective
+Build a monthly sales forecasting baseline using Machine Learning and evaluate Linear Regression against three simpler forecasting methods.
+
+## Tasks Completed
+
+1. Created the monthly sales panel using the Sample Superstore dataset.
+2. Aggregated sales by Month, Region and Category.
+3. Generated a complete panel containing 576 observations (48 months × 4 regions × 3 categories).
+4. Created forecasting features:
+   - Month
+   - Time trend (`t`)
+   - Previous month's sales (`prev_month_sales`)
+   - Same month previous year's sales (`seasonal_naive_sales`)
+5. Removed 12 rows with missing previous-month sales.
+6. Split the dataset chronologically:
+   - Training: 420 rows (February 2014 – December 2016)
+   - Testing: 144 rows (January – December 2017)
+7. Implemented and evaluated three baseline forecasting methods:
+   - Naive
+   - Seasonal Naive
+   - Series Mean
+8. Trained a Linear Regression model using scikit-learn.
+9. Compared model performance using Mean Absolute Error (MAE).
+10. Visualized actual versus predicted monthly sales for 2017.
+11. Investigated prediction errors and checked for negative predictions.
+12. Created reusable feature-engineering functions in `src/features.py`.
+
+## Model Evaluation Results
+
+| Model | Test MAE |
+|---|---:|
+| Naive | $3,426.00 |
+| Seasonal Naive | $2,912.09 |
+| Series Mean | $2,859.40 |
+| Linear Regression | **$2,377.91** |
+
+Linear Regression outperformed all three baseline methods, improving MAE by approximately 16.84% compared with the best baseline.
+
+## Key Findings
+
+- Linear Regression captured the general upward sales trend.
+- The model struggled with sudden sales increases, particularly in November 2017.
+- November had the largest aggregate prediction error of $41,925.67.
+- March and September also showed significant prediction errors.
+- No negative predictions were produced across the 144 test observations.
+- Same-month Profit, Quantity and Discount were excluded to prevent data leakage.
+
+## Challenges and Solutions
+
+- Encountered a `ModuleNotFoundError` while importing the reusable feature module.
+- Fixed the issue by adding the project root directory to Python's `sys.path`.
+- Encountered a harmless pandas warning when rounding datetime columns. Used formatting for numeric columns instead.
+
+## Files Created
+
+- `notebooks/day12_ml_baseline.ipynb`
+- `src/features.py`
+- `reports/ml_problem_definition.md`
+- `reports/ml_notes.md`
+- `reports/figures/day12_forecast_comparison.png`
+
+## What I Learned
+
+- How to prepare time-series data for machine learning.
+- How to create lag-based and seasonal forecasting features.
+- Why chronological train-test splitting is important.
+- How to prevent data leakage.
+- How to build baseline forecasting models.
+- How to train and evaluate Linear Regression using scikit-learn.
+- How to interpret MAE and compare forecasting models.
+- How to organize reusable Python functions into separate modules.
+
+## Next Steps
+
+- Experiment with Random Forest and Gradient Boosting.
+- Improve forecasting accuracy around seasonal sales peaks.
+- Explore additional lag features and rolling averages.
+- Compare advanced models against the Linear Regression baseline.
+### Additional Experiment: One-Hot Month Encoding
+
+After reviewing the initial Linear Regression model, I identified that numeric Month encoding limited the model's ability to represent seasonal patterns.
+
+I developed Version 2 using one-hot encoding for Region, Category and Month.
+
+Results:
+
+- Version 1 test MAE: $2,377.91
+- Version 2 test MAE: $2,278.45
+- Series-level improvement: 4.18%
+- Version 2 total-level MAE: $10,662.41
+- Version 1 total-level MAE: $12,008.06
+- Seasonal Naive total-level MAE: $15,467.89
+
+Version 2 outperformed both Version 1 and Seasonal Naive at the total-sales level.
+
+I also calculated training MAE to support future overfitting analysis.
+
+**Learning:** One-hot encoding allows Linear Regression to learn individual monthly effects rather than assuming a straight-line relationship between month number and sales.
+
+**Status:** Additional model-improvement experiment completed.
+
+**Status: Day 12 Completed Successfully.**
