@@ -820,3 +820,42 @@ I also calculated training MAE to support future overfitting analysis.
 **Status:** Additional model-improvement experiment completed.
 
 **Status: Day 12 Completed Successfully.**
+## Day 13 – Model Evaluation and Forecasting Diagnostics
+
+### Objective
+Evaluate the forecasting models developed on Day 12, compare their performance, analyse prediction errors, and identify a suitable provisional regression model.
+
+### Work Completed
+- Implemented reusable evaluation metrics in `src/evaluate.py`, including MAE, MSE, RMSE, R², WAPE, and Bias.
+- Compared five forecasting approaches: Naive, Seasonal Naive, Series Mean, Linear Regression Version 1, and Version 2.
+- Evaluated model performance on the 2017 test period at both series and total monthly sales levels.
+- Created residual analysis visualisations to investigate underprediction, overprediction, and error patterns.
+- Analysed forecasting performance across all 12 Region-Category combinations using WAPE.
+- Investigated model complexity and possible overfitting by comparing training and test errors.
+- Performed walk-forward validation using the 2015 and 2016 chronological folds.
+- Investigated the poor 2015 Version 2 performance and identified rank deficiency, perfect correlation between `Month` and `t`, and an unseen January category.
+- Analysed the relationship between sales variability and forecasting error using the coefficient of variation.
+
+### Key Findings
+- Version 2 achieved the lowest 2017 test MAE of **$2,278.45** at series level.
+- Version 2 achieved a total-level MAE of **$10,662.41** and WAPE of **17.45%**.
+- The Series Mean baseline achieved the lowest average MAE across the two historical validation folds at **$2,299.35**.
+- Version 1 performed better than Version 2 on average across the two historical validation folds.
+- Version 2 performed better in the 2016 validation period and the 2017 test period.
+- Technology series generally showed high forecasting errors and sales variability.
+- Across all 12 series, CV and WAPE had a positive Spearman correlation of **0.77**.
+
+### Model Selection and Limitations
+Version 2 was retained as the provisional final regression candidate, while the Series Mean model was kept as a benchmark. The 2017 results were used as supporting evidence after investigating the 2015 fold, so they are not treated as an untouched final test.
+
+The evaluation also highlighted limitations caused by the small historical dataset, irregular monthly sales patterns, and differences in performance across validation periods.
+
+### Testing and Next Steps
+- Consolidate duplicated notebook analysis cells.
+- Correct the outdated model-selection explanation in the notebook.
+- Restart and run all notebook cells to verify reproducibility.
+- Run the evaluation module tests using pytest.
+- Define a minimum training-history requirement before conducting Day 14 experiments.
+
+### Learning Outcome
+Learned how to evaluate forecasting models beyond a single error metric, interpret residual patterns, investigate possible overfitting, perform chronological validation, and distinguish between validation evidence and supporting test-period evidence.
