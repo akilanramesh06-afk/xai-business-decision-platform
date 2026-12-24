@@ -859,3 +859,113 @@ The evaluation also highlighted limitations caused by the small historical datas
 
 ### Learning Outcome
 Learned how to evaluate forecasting models beyond a single error metric, interpret residual patterns, investigate possible overfitting, perform chronological validation, and distinguish between validation evidence and supporting test-period evidence.
+## Day 14 – Model Improvement and Deployment
+
+**Date:** 24 December 2026
+
+### Objectives
+- Improve the baseline sales forecasting model.
+- Compare different regression and machine learning approaches.
+- Evaluate models using rolling-origin validation.
+- Select the final forecasting model.
+- Save the trained model for future predictions.
+- Verify the deployment artifacts and run unit tests.
+
+### Work Completed
+
+**1. Model improvement experiments**
+
+Compared the following candidate models:
+
+- M0: Version 2 Linear Regression (baseline).
+- M1: Ridge Regression with different alpha values.
+- M2: Linear Regression with a rolling three-month sales feature.
+- M3: Linear Regression with a 12-month lag feature.
+- M4: Linear Regression using a log-transformed target.
+- M5: Random Forest Regressor.
+
+Used monthly rolling-origin validation with a minimum of 24 training observations per Region-Category series.
+
+The 12-month lag model was excluded from the 2016 validation because it did not meet the minimum training-history requirement. Its performance was not treated as a failed result.
+
+**2. Model comparison and selection**
+
+Compared candidates using:
+- Primary metric: Mean Absolute Error (MAE).
+- Secondary metric: Total-level Weighted Absolute Percentage Error (WAPE).
+
+Ridge Regression with alpha = 1 produced only a small improvement over the baseline. It did not meet the predefined 3% improvement threshold.
+
+Therefore, Version 2 Linear Regression (M0) was retained as the selected model.
+
+**3. Final 2017 rolling-origin evaluation**
+
+Evaluated the selected model on 2017 using monthly refitting.
+
+| Metric | Series-level | Total-level |
+|---|---:|---:|
+| MAE | 2,301.76 | 10,840.91 |
+| RMSE | 3,488.97 | 13,838.20 |
+| R² | 0.2971 | 0.7117 |
+| WAPE | 45.21% | 17.74% |
+| Bias | -8.28% | -8.28% |
+
+Actual annual sales: $733,215.26
+
+Predicted annual sales: $672,535.05
+
+Annual prediction error: -$60,680.20 (-8.28%).
+
+The model performed better at the aggregate sales level than at the individual Region-Category series level. The negative bias indicates an overall tendency to underpredict sales.
+
+**4. Model deployment preparation**
+
+Trained the selected Linear Regression model using all 564 eligible observations after completing the final evaluation.
+
+Saved the deployment artifacts:
+
+- `models/sales_model.joblib`
+- `models/features.json`
+
+Verified that:
+- The model expects 18 features.
+- The saved feature list contains 18 features.
+- Feature ordering matches the model input.
+- Prediction output is clipped to prevent negative sales forecasts.
+
+**5. Testing**
+
+Executed the project test suite using `pytest -q`.
+
+Result: **8 tests passed**.
+
+### Challenges and Fixes
+
+- Encountered a missing `predict_sales` import because the function was not available in the imported module. Corrected the function and reloaded the module.
+- Encountered an undefined `feature_names` variable during deployment verification. Loaded the saved feature names from `models/features.json`.
+- Verified feature count and feature ordering before using the deployment model.
+
+### Key Learnings
+
+- Rolling-origin validation provides a more realistic evaluation of time-series forecasting than a random train-test split.
+- Additional features and model complexity do not automatically improve forecasting performance.
+- Ridge Regression offered only a marginal improvement over the baseline.
+- Aggregate forecasting accuracy can differ considerably from individual-series accuracy.
+- Model artifacts must preserve the exact feature order used during training.
+- Negative predictions need to be handled because sales cannot be negative.
+
+### Final Outcome
+
+Day 14 completed successfully. The Version 2 Linear Regression model was retained as the final model, evaluated using rolling-origin validation, saved for deployment, and verified with all 8 unit tests passing.
+
+### Files Created or Updated
+
+- `notebooks/day14_model_improvement.ipynb`
+- `src/train.py`
+- `src/validate.py`
+- `reports/day14_plan.md`
+- `reports/day14_complete_experiment_log.csv`
+- `reports/day14_experiment_results.csv`
+- `reports/model_improvement.md`
+- `models/sales_model.joblib`
+- `models/features.json`

@@ -650,3 +650,92 @@ GitHub: [akilanramesh06-afk](https://github.com/akilanramesh06-afk)
 
 **Project:** XAI Business Decision Platform  
 **Focus:** Data Analytics | Business Intelligence | Machine Learning | Explainable AI
+## Model Improvement and Deployment
+
+### Model Improvement
+
+The initial sales forecasting model was improved through a systematic comparison of six candidate approaches:
+
+| Model | Description |
+|---|---|
+| M0 | Version 2 Linear Regression |
+| M1 | Ridge Regression |
+| M2 | Linear Regression with rolling 3-month sales |
+| M3 | Linear Regression with 12-month lag |
+| M4 | Log-target Linear Regression |
+| M5 | Random Forest Regressor |
+
+Models were evaluated using monthly rolling-origin validation. Each validation fold used only historical observations available before the forecast month.
+
+A minimum of 24 training observations per Region-Category series was required.
+
+### Model Selection
+
+Version 2 Linear Regression was retained as the final model.
+
+Ridge Regression with alpha = 1 showed a small improvement over the baseline, but did not satisfy the predefined 3% improvement requirement. Other candidates did not provide sufficient improvement across the primary and secondary evaluation criteria.
+
+### Final Model Evaluation
+
+The selected model was evaluated on the 2017 period using monthly rolling-origin evaluation.
+
+| Metric | Series-level | Total-level |
+|---|---:|---:|
+| MAE | 2,301.76 | 10,840.91 |
+| RMSE | 3,488.97 | 13,838.20 |
+| R² | 0.2971 | 0.7117 |
+| WAPE | 45.21% | 17.74% |
+| Bias | -8.28% | -8.28% |
+
+**Annual sales comparison**
+
+| Metric | Value |
+|---|---:|
+| Actual sales | $733,215.26 |
+| Predicted sales | $672,535.05 |
+| Prediction error | -$60,680.20 |
+| Percentage error | -8.28% |
+
+The results indicate stronger forecasting performance at the aggregate sales level than at the individual Region-Category level. The negative bias indicates that the model underpredicted total sales over the evaluation period.
+
+### Deployment Artifacts
+
+The final model was retrained using all 564 eligible observations after completing the 2017 evaluation.
+
+The following artifacts were saved:
+
+```text
+models/
+├── sales_model.joblib
+└── features.json
+```
+
+- `sales_model.joblib`: Trained Linear Regression model.
+- `features.json`: Ordered list of the 18 model input features.
+
+Predictions are clipped at zero to prevent negative sales forecasts.
+
+### Testing and Verification
+
+The deployment model was verified for:
+- Successful model loading.
+- Correct feature count.
+- Matching feature order.
+- Non-negative prediction outputs.
+
+The project test suite was executed using:
+
+```bash
+pytest -q
+```
+
+**Result: 8 tests passed.**
+
+### Model Limitations
+
+- Individual Region-Category forecasts have higher percentage errors than aggregate forecasts.
+- The model shows an overall underprediction bias of approximately 8.28% in the 2017 evaluation.
+- Linear Regression may not capture complex nonlinear relationships or sudden changes in sales patterns.
+- The forecasting model is based on historical sales, time, region, and category information.
+
+Future improvements may explore additional business variables, nonlinear models, and improved treatment of seasonal demand patterns.
