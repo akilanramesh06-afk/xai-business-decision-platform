@@ -1,0 +1,10 @@
+Model,Window,MAE,WAPE
+M0 - Version 2 OLS,Feb-Dec 2016,2048.44,19.41
+M1 - Ridge alpha=1,Feb-Dec 2016,2028.09,19.9
+M1 - Ridge alpha=10,Feb-Dec 2016,2039.39,18.97
+M4 - Log target,Feb-Dec 2016,2071.59,24.81
+M5 - Random Forest,Feb-Dec 2016,2281.2,18.12
+M0 - Version 2 OLS,May-Dec 2016,2172.96,19.2
+M1 - Ridge alpha=1,May-Dec 2016,2153.1,19.07
+M2 - Rolling 3-month,May-Dec 2016,2160.87,19.04
+M5 - Random Forest,May-Dec 2016,2427.07,17.42

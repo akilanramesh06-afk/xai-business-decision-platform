@@ -1,0 +1,14 @@
+Model,Validation_Window,MAE,WAPE,Status
+M0 - Version 2 OLS,Feb-Dec 2016,2048.44,19.41,Evaluated
+M1 - Ridge alpha=0.1,Feb-Dec 2016,2045.51,19.53,Evaluated
+M1 - Ridge alpha=1,Feb-Dec 2016,2028.09,19.9,Evaluated
+M1 - Ridge alpha=10,Feb-Dec 2016,2039.39,18.97,Evaluated
+M1 - Ridge alpha=100,Feb-Dec 2016,2323.68,27.14,Evaluated
+M1 - Ridge alpha=1000,Feb-Dec 2016,2484.65,31.02,Evaluated
+M2 - Rolling 3-month,May-Dec 2016,2160.87,19.04,Evaluated
+M3 - 12-month lag,2016,,,Excluded: insufficient history
+M4 - Log target,Feb-Dec 2016,2071.59,24.81,Evaluated
+M5 - Random Forest,Feb-Dec 2016,2281.2,18.12,Evaluated
+M0 - Version 2 OLS,May-Dec 2016,2172.96,19.2,Common-window comparison
+M1 - Ridge alpha=1,May-Dec 2016,2153.1,19.07,Common-window comparison
+M5 - Random Forest,May-Dec 2016,2427.07,17.42,Common-window comparison
