@@ -37,6 +37,13 @@ Month was the most influential feature group, followed by Region.
 The model relies strongly on seasonal patterns, particularly November, September and December.
 
 The coefficient ranking broadly agrees with the SHAP ranking for the most influential individual features. However, coefficients describe effects per unit change, whereas SHAP describes contributions to individual predictions.
+### Grouped SHAP Importance
+
+The grouped SHAP analysis shows that Month is the strongest contributor to forecast variation, with a summed mean absolute SHAP importance of approximately 3,939. Region ranks second at approximately 1,236.
+
+Time Trend contributes approximately 538, followed by Previous Month Sales at 285 and Category at 249.
+
+This indicates that the model relies heavily on seasonal and regional patterns when generating forecasts. These values represent summed mean absolute SHAP contributions across individual features within each group. They should not be interpreted as causal effects or percentages of total importance.
 
 ## 4. Local Explanations
 
@@ -146,3 +153,72 @@ The analysis showed that seasonality and region are the most influential feature
 The local explanations demonstrated how positive and negative contributions combine to produce individual predictions.
 
 The reusable explanation module provides a foundation for integrating explainable AI into the future Streamlit business decision platform.
+### What SHAP Adds Beyond Model Coefficients
+
+Model coefficients describe the change in prediction associated with a feature, holding other features constant. Mean absolute SHAP importance measures the average magnitude of a feature's contribution across the dataset.
+
+For a binary one-hot feature with coefficient β, active in a proportion p of observations, under the independent-background SHAP setup used here:
+
+Mean(|SHAP|) = 2 × |β| × p × (1 − p)
+
+Therefore, SHAP importance depends on both coefficient magnitude and how frequently the feature varies.
+
+For example:
+- Region_West: coefficient approximately 1,415.20; mean absolute SHAP approximately 530.70.
+- Month_11: coefficient approximately 5,194.66; mean absolute SHAP approximately 808.95.
+
+This explains why coefficient rankings and SHAP rankings differ. A feature can have a large coefficient but lower SHAP importance if it is active in relatively few observations. SHAP therefore provides a measure of how much features contribute across the observed dataset, rather than simply ranking coefficient magnitudes.
+
+The SHAP baseline is approximately **$4,047.81**, equal to the average training-set sales prediction for this OLS model and background dataset.
+
+### Grouped SHAP Importance
+
+The grouped SHAP analysis shows the following ranking:
+
+| Feature group | Summed mean absolute SHAP |
+|---|---:|
+| Month | 3,939 |
+| Region | 1,236 |
+| Time Trend | 538 |
+| Previous Month Sales | 285 |
+| Category | 249 |
+
+Month is the strongest contributor to forecast variation, followed by Region. This indicates that the model relies heavily on seasonal and regional patterns.
+
+These values are sums of individual mean absolute SHAP values within each group. They are not percentages of total importance and do not represent causal effects.
+
+### Local Explanations: In-Sample Examples
+
+The deployment model was trained on all 564 observations, including 2017. Therefore, the three local examples in this report are **in-sample explanations**, not independent test-set predictions.
+
+They explain how the fitted model generated its predictions. They should not be used as evidence of out-of-sample forecasting accuracy.
+
+**East – Technology – October 2017**
+- Prediction: $6,700.24
+- Actual sales: $22,939.79
+- Underprediction: $16,239.55
+
+The model substantially underpredicted this observation despite having seen it during training.
+
+**West – Office Supplies – November 2017**
+- Prediction: $9,653.42
+- Actual sales: $6,978.95
+- Overprediction: $2,674.47
+- Grouped Month contribution: approximately +$3,084.71.
+
+The grouped Month contribution combines all month indicator contributions. It is the appropriate value to use when communicating the result at the feature-group level.
+
+**Central – Furniture – February 2014**
+- Raw model output: -$307.68
+- Displayed forecast: $0.00
+- Actual sales: $439.31
+
+The raw model output is negative and is clipped to zero by the prediction function. The raw output and displayed forecast must therefore be distinguished.
+
+### Interpretation Limitations
+
+- SHAP explains model behaviour, not causal relationships.
+- Correlated features can affect how contributions are distributed.
+- Local examples are in-sample explanations because the deployment model was trained on all 564 observations.
+- The model cannot account for business factors absent from its input features, such as individual high-value orders or unexpected events.
+- Grouped importance is an aggregation of feature-level SHAP values and should not be interpreted as a percentage of total importance.

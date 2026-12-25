@@ -1,11 +1,6 @@
 
 def group_shap_contributions(shap_row, feature_names):
-    """
-    Combine individual SHAP contributions into five business groups.
-    """
-
     values = shap_row.values if hasattr(shap_row, "values") else shap_row
-
     contributions = dict(zip(feature_names, values))
 
     grouped = {
@@ -17,86 +12,49 @@ def group_shap_contributions(shap_row, feature_names):
     }
 
     for feature, value in contributions.items():
-
         if feature.startswith("Region_"):
-            grouped["Region"] += float(value)
-
+            group = "Region"
         elif feature.startswith("Category_"):
-            grouped["Category"] += float(value)
-
+            group = "Category"
         elif feature.startswith("Month_"):
-            grouped["Month"] += float(value)
-
+            group = "Month"
         elif feature == "t":
-            grouped["Time Trend"] += float(value)
-
+            group = "Time Trend"
         elif feature == "prev_month_sales":
-            grouped["Previous Month Sales"] += float(value)
+            group = "Previous Month Sales"
+        else:
+            raise ValueError(f"Unknown feature: {feature}")
+
+        grouped[group] += float(value)
 
     return grouped
 
 
-def explain_prediction(shap_row, base_value, feature_names, top_k=3):
-    """
-    Generate a plain-language explanation of a model prediction.
+def explain_prediction(shap_row, base_value, feature_names):
+    grouped = group_shap_contributions(shap_row, feature_names)
 
-    Returns:
-        str: Forecast, base value, major upward and downward
-             drivers, and the remaining contribution.
-    """
+    raw_forecast = float(base_value) + sum(grouped.values())
+    displayed_forecast = max(raw_forecast, 0.0)
 
-    if top_k < 1:
-        raise ValueError("top_k must be at least 1")
+    def money(value):
+        if value < 0:
+            return f"-${abs(value):,.2f}"
+        return f"+${value:,.2f}"
 
-    grouped = group_shap_contributions(
-        shap_row,
-        feature_names
-    )
+    lines = [
+        f"Model output: {money(raw_forecast).replace('+', '')}.",
+        f"Displayed forecast: ${displayed_forecast:,.2f}.",
+        f"SHAP baseline (average training prediction): ${base_value:,.2f}.",
+        "Grouped contributions:"
+    ]
 
-    # Separate positive and negative contributions.
-    upward = sorted(
-        [(name, value) for name, value in grouped.items() if value > 0],
-        key=lambda item: item[1],
-        reverse=True
-    )
+    for group, contribution in grouped.items():
+        lines.append(f"- {group}: {money(contribution)}")
 
-    downward = sorted(
-        [(name, value) for name, value in grouped.items() if value < 0],
-        key=lambda item: item[1]
-    )
-
-    # Select the strongest drivers.
-    top_upward = upward[:top_k]
-    top_downward = downward[:top_k]
-
-    # Calculate all contributions shown individually.
-    displayed_total = (
-        sum(value for _, value in top_upward)
-        + sum(value for _, value in top_downward)
-    )
-
-    # Preserve all remaining contributions.
-    total_contribution = sum(grouped.values())
-    other_contribution = total_contribution - displayed_total
-
-    # Raw prediction before any deployment clipping.
-    forecast = base_value + total_contribution
-
-    def format_drivers(drivers):
-        if not drivers:
-            return "None"
-
-        return ", ".join(
-            f"{name} ({value:+,.2f})"
-            for name, value in drivers
+    if raw_forecast < 0:
+        lines.append(
+            f"The raw model output was negative ({money(raw_forecast)}); "
+            f"the displayed forecast is clipped to $0.00."
         )
 
-    explanation = (
-        f"Forecast: ${forecast:,.2f}. "
-        f"Typical month for this model: ${base_value:,.2f}. "
-        f"Biggest upward drivers: {format_drivers(top_upward)}. "
-        f"Biggest downward drivers: {format_drivers(top_downward)}. "
-        f"Other factors: {other_contribution:+,.2f}."
-    )
-
-    return explanation
+    return "\n".join(lines)

@@ -1,89 +1,81 @@
 
-import numpy as np
 import pytest
 
 from src.explain import (
-    explain_prediction,
-    group_shap_contributions
+    group_shap_contributions,
+    explain_prediction
 )
 
 
-def test_grouped_contributions_sum_to_prediction():
+def test_group_shap_contributions():
+    shap_values = [100, -50, 200, 30, 20]
+
     feature_names = [
-        "t",
-        "prev_month_sales",
-        "Region_East",
-        "Region_South",
         "Region_West",
-        "Category_Office Supplies",
         "Category_Technology",
-        "Month_10",
         "Month_11",
-        "Month_12",
-        "Month_2",
-        "Month_3",
-        "Month_4",
-        "Month_5",
-        "Month_6",
-        "Month_7",
-        "Month_8",
-        "Month_9"
+        "t",
+        "prev_month_sales"
     ]
 
-    shap_values = np.array([
-        100, 200, 300, -50, 150,
-        25, 75, 400, 500, -100,
-        -20, 30, 40, 50, 60, 70, 80, 90
-    ], dtype=float)
+    grouped = group_shap_contributions(shap_values, feature_names)
 
-    base_value = 4000
+    assert grouped["Region"] == 100
+    assert grouped["Category"] == -50
+    assert grouped["Month"] == 200
+    assert grouped["Time Trend"] == 30
+    assert grouped["Previous Month Sales"] == 20
 
-    grouped = group_shap_contributions(
+    assert sum(grouped.values()) == sum(shap_values)
+
+
+def test_explain_prediction_exact_text():
+    shap_values = [100, -50, 200, 30, 20]
+
+    feature_names = [
+        "Region_West",
+        "Category_Technology",
+        "Month_11",
+        "t",
+        "prev_month_sales"
+    ]
+
+    result = explain_prediction(
         shap_values,
+        4000,
         feature_names
     )
 
-    prediction = base_value + sum(grouped.values())
+    expected = """Model output: $4,300.00.
+Displayed forecast: $4,300.00.
+SHAP baseline (average training prediction): $4,000.00.
+Grouped contributions:
+- Region: +$100.00
+- Category: -$50.00
+- Month: +$200.00
+- Time Trend: +$30.00
+- Previous Month Sales: +$20.00"""
 
-    assert np.isclose(
-        prediction,
-        base_value + shap_values.sum()
-    )
-
-
-def test_explanation_contains_forecast_and_drivers():
-    feature_names = [
-        "t",
-        "prev_month_sales",
-        "Region_West",
-        "Month_11"
-    ]
-
-    shap_values = np.array([
-        100,
-        200,
-        300,
-        500
-    ])
-
-    explanation = explain_prediction(
-        shap_values,
-        4000,
-        feature_names,
-        top_k=2
-    )
-
-    assert "Forecast:" in explanation
-    assert "Typical month" in explanation
-    assert "Month" in explanation
-    assert "Region" in explanation
+    assert result == expected
 
 
-def test_top_k_must_be_positive():
-    with pytest.raises(ValueError):
-        explain_prediction(
-            np.array([100.0]),
-            4000,
-            ["t"],
-            top_k=0
+def test_unknown_feature_raises_error():
+    with pytest.raises(ValueError, match="Unknown feature"):
+        group_shap_contributions(
+            [100],
+            ["unexpected_feature"]
         )
+
+
+def test_negative_forecast_message():
+    shap_values = [-500]
+
+    result = explain_prediction(
+        shap_values,
+        200,
+        ["Region_West"]
+    )
+
+    assert "Model output: -$300.00." in result
+    assert "Displayed forecast: $0.00." in result
+    assert "raw model output was negative" in result
