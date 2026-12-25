@@ -210,3 +210,36 @@ The ordered feature names will be saved separately as:
 `models/features.json`
 
 These files will support consistent feature construction and future inference.
+### Evaluation Protocol Disclosure
+
+The original Day 14 experiment plan specified a fixed-window evaluation: train the model using observations from 2014–2016 and predict the full 2017 evaluation period.
+
+The notebook also performed a second evaluation using monthly rolling-origin refitting. Under this protocol, the model is retrained each month using all observations available before that forecast month.
+
+The rolling-origin results were reported as the primary Day 14 evaluation, but this was a deviation from the original evaluation protocol.
+
+#### Comparison of Evaluation Protocols
+
+| Metric | Fixed training window | Rolling monthly refit |
+|---|---:|---:|
+| Series MAE | 2,278.45 | 2,301.76 |
+| Total MAE | 10,662.41 | 10,840.91 |
+| Total WAPE | 17.45% | 17.74% |
+| Bias | -10.52% | -8.28% |
+
+The results differ by approximately 1%, and neither evaluation changes the selected model.
+
+The fixed-window protocol is the one specified in the original plan. The rolling-origin protocol was also reported because it evaluates a practical monthly forecasting workflow in which new observations become available and the model is retrained.
+
+Both results are retained for transparency. They should not be treated as identical evaluation protocols.
+### Ridge Regression Scaling Limitation
+
+The Ridge Regression experiments were performed using raw, unscaled input features.
+
+The feature magnitudes differed considerably. For example, previous-month sales values were measured in thousands, whereas one-hot encoded categorical features were binary.
+
+Because Ridge Regression applies a penalty to model coefficients, differences in feature scale can affect the amount of regularisation applied to individual coefficients.
+
+Consequently, the experiment only establishes that unscaled Ridge Regression did not outperform the baseline sufficiently to satisfy the predefined model-selection rule.
+
+A scaled Ridge Regression pipeline could produce different results. This remains an exploratory possibility and does not change the original model selection.

@@ -124,3 +124,40 @@ def time_split(panel, cutoff):
         raise ValueError("Time split validation failed.")
 
     return train, test
+
+def build_training_matrix(panel):
+    """
+    Build the model feature matrix and target variable.
+
+    Uses the same feature structure as the selected
+    Version 2 Linear Regression model.
+    """
+
+    import pandas as pd
+
+    data = panel.copy()
+
+    # Create month number if it is not already present.
+    if "Month" not in data.columns:
+        data["Month"] = pd.to_datetime(
+            data["MonthDate"]
+        ).dt.month
+
+    # Select numerical features.
+    X = data[["t", "prev_month_sales"]].copy()
+
+    # One-hot encode categorical variables.
+    categorical = pd.get_dummies(
+        data[["Region", "Category", "Month"]],
+        columns=["Region", "Category", "Month"],
+        drop_first=True,
+        dtype=int
+    )
+
+    # Combine all features.
+    X = pd.concat([X, categorical], axis=1)
+
+    # Target variable.
+    y = data["Sales"].copy()
+
+    return X, y

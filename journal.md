@@ -969,3 +969,27 @@ Day 14 completed successfully. The Version 2 Linear Regression model was retaine
 - `reports/model_improvement.md`
 - `models/sales_model.joblib`
 - `models/features.json`
+## Day 15 – Explainable AI (SHAP)
+
+**Completed:**
+- Rebuilt the training feature matrix and aligned all 18 features with the saved model.
+- Loaded the trained Linear Regression model and calculated SHAP values.
+- Verified SHAP additivity. Maximum difference was approximately `3.64e-12`.
+- Analysed global feature importance and grouped contributions by Month, Region, Category, Time Trend, and Previous Month Sales.
+- Generated local explanations for three sample predictions.
+- Created SHAP dependence plots for previous-month sales and time trend.
+- Compared Linear Regression explanations with an exploratory Random Forest model.
+- Implemented `src/explain.py` with grouped SHAP contributions and plain-language prediction explanations.
+- Added unit tests for the explainability module.
+
+**Testing:**
+- Explainability tests: 3 passed.
+- Full project test suite: 11 passed.
+
+**Deliverables:**
+- `src/explain.py`
+- `tests/test_explain.py`
+- `reports/explainability.md`
+- SHAP visualisations saved in `reports/figures/`
+
+**Outcome:** Completed the explainability analysis for the selected Linear Regression model. The model remains unchanged because alternative models did not meet the predefined improvement criteria.

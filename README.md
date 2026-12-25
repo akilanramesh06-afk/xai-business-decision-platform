@@ -739,3 +739,39 @@ pytest -q
 - The forecasting model is based on historical sales, time, region, and category information.
 
 Future improvements may explore additional business variables, nonlinear models, and improved treatment of seasonal demand patterns.
+## Day 15 – Explainable AI (SHAP)
+
+Implemented an explainability module to understand how the selected Linear Regression model generates sales forecasts.
+
+### Key Features
+- SHAP-based global feature importance analysis.
+- Grouped feature contributions across Month, Region, Category, Time Trend, and Previous Month Sales.
+- Local explanations for individual sales predictions.
+- SHAP dependence plots to analyse feature relationships.
+- Comparison of Linear Regression and Random Forest explanations.
+- Plain-language prediction explanations using a reusable Python module.
+
+### Explainability Results
+The global SHAP analysis identified:
+1. Month as the most influential feature group.
+2. Region as the second most influential feature group.
+3. Time Trend, Previous Month Sales, and Category as additional contributors.
+
+SHAP additivity was verified, with a maximum prediction difference of approximately `3.64e-12`.
+
+### Implementation
+- `src/explain.py` – reusable SHAP explanation functions.
+- `tests/test_explain.py` – unit tests for the explainability module.
+- `reports/explainability.md` – detailed explainability report.
+- `reports/figures/` – generated SHAP visualisations.
+
+### Testing
+Full project test suite: **11 tests passed**.
+
+### Model Selection
+Linear Regression remains the selected model. Alternative models were evaluated, but none met the predefined improvement criteria.
+
+### Limitations
+- SHAP explanations describe model behaviour, not causal relationships.
+- Correlated features can affect how contributions are distributed.
+- Forecasts are limited by the features available to the model.
