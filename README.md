@@ -775,3 +775,110 @@ Linear Regression remains the selected model. Alternative models were evaluated,
 - SHAP explanations describe model behaviour, not causal relationships.
 - Correlated features can affect how contributions are distributed.
 - Forecasts are limited by the features available to the model.
+## 12. Development Roadmap
+
+| Stage | Work | Status |
+|---|---|---|
+| 1 | Project definition and architecture | Completed |
+| 2 | Python fundamentals and data exploration | Completed |
+| 3 | Exploratory data analysis | Completed |
+| 4 | Data cleaning and validation | Completed |
+| 5 | MySQL integration | Completed |
+| 6 | Database normalisation and analytical SQL | Completed |
+| 7 | Python–MySQL integration and analytical datasets | Completed |
+| 8 | Advanced exploratory analysis and feature engineering | Completed |
+| 9 | Machine learning and sales forecasting | Completed |
+| 10 | Explainable AI using SHAP | Completed |
+| 11 | Power BI dashboard development | Completed |
+| 12 | Business decision-support application | In Progress |
+| 13 | Testing, documentation, and deployment | In Progress |
+
+The business decision-support application currently includes business overview and rule-based recommendations. Prediction and Explainable AI application-page integrations remain future work.
+## Business Decision-Support Application
+
+The project includes an interactive Streamlit application designed to help business managers explore retail performance and review rule-based recommendations.
+
+### Application Features
+
+**Business Overview**
+- Total sales, total profit, profit margin and loss-rate KPIs.
+- Monthly sales trend.
+- Sales and profit by category.
+- Sales and performance by region.
+- Sub-category profitability visualisation.
+- Interactive Year, Region and Category filters.
+- Filtered dataset inspection.
+
+**Recommendations**
+- Rule-based business recommendations.
+- Recommendation severity classification.
+- Filtering by rule ID, severity and entity type.
+- Evidence and suggested management actions.
+
+### Business Rules
+
+| Rule | Description |
+|---|---|
+| R1 | Loss-making sub-categories with significant sales |
+| R2 | Discount bands with high loss rates |
+| R3 | States with negative margins and significant sales |
+| R4 | High-revenue sub-categories with low positive margins |
+| R5 | Significant forecast changes requiring review |
+
+The current dataset produces 12 recommendations across R1–R4. R5 is not triggered by the current forecast.
+
+### Application Architecture
+
+- `app/app.py`: Streamlit application and page navigation.
+- `app/ui.py`: Reusable interface components.
+- `app/charts.py`: Dashboard chart components.
+- `src/data.py`: Cached dataset loading.
+- `src/metrics.py`: Business metrics.
+- `src/rules.py`: Business rule implementation.
+- `src/recommendations.py`: Recommendation generation.
+- `src/visualise.py`: Reusable Matplotlib visualisations.
+
+### Run the Application
+
+From the project root, activate the virtual environment and execute:
+
+```powershell
+python -m streamlit run app/app.py
+```
+
+Streamlit will provide a local URL for opening the dashboard in a browser.
+
+### Run Automated Tests
+
+Execute the complete test suite:
+
+```powershell
+python -m pytest
+```
+
+The current test suite contains 31 tests covering dashboard behaviour, KPI validation, forecasting evaluation, SHAP explanations and business rules.
+
+Latest validation: **31 passed**.
+
+The Prediction and Explainable AI pages are included in the navigation but their full interactive integrations remain under development.
+### Run the Streamlit Application
+
+Make sure the cleaned dataset is available at:
+
+```text
+data/clean/superstore_clean.csv
+```
+
+Launch the application:
+
+```powershell
+python -m streamlit run app/app.py
+```
+
+### Run Tests
+
+```powershell
+python -m pytest
+```
+
+The project uses `pytest.ini` for test discovery and configuration.

@@ -993,3 +993,149 @@ Day 14 completed successfully. The Version 2 Linear Regression model was retaine
 - SHAP visualisations saved in `reports/figures/`
 
 **Outcome:** Completed the explainability analysis for the selected Linear Regression model. The model remains unchanged because alternative models did not meet the predefined improvement criteria.
+## Day 16 - Business Rules, Decision Support Dashboard and Testing
+
+### Objectives
+- Build a reusable business metrics layer.
+- Implement rule-based business recommendations.
+- Develop an interactive Streamlit decision-support dashboard.
+- Integrate existing Matplotlib visualisations into the application.
+- Validate the complete application using automated tests.
+
+### What I built
+
+**1. Business metrics layer (`src/metrics.py`)**
+
+Implemented reusable functions for:
+- Sub-category profitability metrics.
+- State-level profitability metrics.
+- Discount-band loss-rate analysis.
+- Region and category performance metrics.
+
+**2. Business rules engine (`src/rules.py`)**
+
+Implemented five business rules:
+
+| Rule | Purpose |
+|---|---|
+| R1 | Identify loss-making sub-categories with significant sales. |
+| R2 | Flag discount bands with high transaction loss rates. |
+| R3 | Identify states with negative profit margins and significant sales. |
+| R4 | Identify high-revenue sub-categories with low positive margins. |
+| R5 | Flag significant forecast changes requiring management review. |
+
+Created `run_all_rules()` to combine the rule outputs into a structured recommendations DataFrame.
+
+**3. Threshold design**
+
+Documented the business thresholds and rationale in `reports/rules_design.md`.
+
+The rules were validated against the actual Superstore dataset.
+
+Expected rule results:
+- R1: 3 recommendations.
+- R2: 2 recommendations.
+- R3: 6 recommendations.
+- R4: 1 recommendation.
+- R5: 0 recommendations for the current forecast.
+
+Total: 12 recommendations.
+
+**4. Streamlit application**
+
+Created and enhanced the application under `app/`.
+
+Implemented:
+- Business Overview page.
+- KPI cards.
+- Monthly sales trend.
+- Category and regional performance charts.
+- Dataset filters for Year, Region and Category.
+- Recommendations page.
+- Recommendation severity and rule filters.
+- Recommendation cards.
+
+The Prediction and Explainable AI navigation pages are present, with their full application integrations still pending.
+
+**5. Matplotlib integration**
+
+Updated `src/visualise.py` so the plotting helper can return a Matplotlib figure without calling `plt.show()` or `plt.close()`.
+
+Integrated `plot_subcategory_profitability()` into the Streamlit Business Overview page using `st.pyplot(fig)`.
+
+The chart displays:
+- Loss-making sub-categories in red.
+- Positive margins below 2% in amber.
+- Other margins in grey.
+
+The chart responds to the dashboard's selected filters.
+
+**6. Data loading**
+
+Created `src/data.py` with a cached data-loading function.
+
+Validation results:
+- Dataset shape: 9,994 rows × 29 columns.
+- Missing values: 0.
+- Dataset loaded successfully.
+
+### Testing and validation
+
+Created dashboard tests in `tests/test_dashboard.py`.
+
+Validated:
+- KPI values against the established baseline.
+- Business-rule counts against Day 16 notebook results.
+- Dashboard page rendering.
+- Sidebar filtering behaviour.
+
+The complete test suite was executed using:
+
+`python -m pytest`
+
+**Final result: 31 tests passed.**
+
+A Windows Matplotlib backend issue was encountered during testing. Setting `MPLBACKEND=Agg` resolved the crash. The configuration was made reproducible through the test setup.
+
+Added `pytest.ini` with the test directory and verbose output configuration.
+
+### Key learning outcomes
+- Designing reusable analytical metrics functions.
+- Translating business requirements into explicit decision rules.
+- Selecting thresholds and validating rule outputs.
+- Separating business logic from the presentation layer.
+- Building interactive dashboards with Streamlit.
+- Integrating Matplotlib figures into Streamlit.
+- Writing automated tests for dashboards and business logic.
+- Debugging Windows-specific testing and plotting issues.
+
+### Files created or updated
+- `src/metrics.py`
+- `src/rules.py`
+- `src/data.py`
+- `src/visualise.py`
+- `src/recommendations.py`
+- `app/app.py`
+- `app/charts.py`
+- `app/ui.py`
+- `tests/test_rules.py`
+- `tests/test_dashboard.py`
+- `pytest.ini`
+- `reports/rules_design.md`
+- `README.md`
+
+### Remaining work
+- Complete Prediction page integration.
+- Complete Explainable AI page integration.
+- Verify final README instructions.
+- Review the complete application and repository.
+- Commit and push the final Day 16 documentation and code changes.
+
+### Interview questions I can answer
+1. What is the difference between a metric and a business rule?
+2. How did you select the thresholds for your business rules?
+3. Why did you separate metrics, rules and recommendations into different modules?
+4. How does Streamlit interact with the Python backend?
+5. How do you test a Streamlit application?
+6. Why is the Matplotlib `Agg` backend useful for automated testing?
+7. How does the dashboard help managers move from descriptive analytics to prescriptive analytics?

@@ -1,6 +1,8 @@
 from pathlib import Path
 
 import pytest
+import os
+os.environ["MPLBACKEND"] = "Agg"
 from streamlit.testing.v1 import AppTest
 
 from src.data import load_data

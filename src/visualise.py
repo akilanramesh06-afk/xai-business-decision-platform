@@ -29,19 +29,23 @@ DISCOUNT_PALETTE = {
 }
 
 
-def save_fig(fig, output_dir, filename):
-    """Save a figure as a 300-DPI PNG, display it, close it, and return its path."""
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / filename
+def save_fig(fig, output_dir=None, filename=None):
+    """
+    Optionally save a figure and return it.
+    Displaying and closing the figure is handled by the caller.
+    """
     fig.tight_layout()
-    fig.savefig(output_path, dpi=300, bbox_inches="tight")
-    plt.show()
-    plt.close(fig)
-    return output_path
 
+    if output_dir is not None:
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
 
-def plot_discount_loss_rate(discount_analysis, output_dir):
+        output_path = output_dir / filename
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+
+    return fig
+
+def plot_discount_loss_rate(discount_analysis, output_dir=None):
     """Plot loss rates and transaction counts by band.
 
     Expected columns: Discount_Band, Transactions, Loss_Rate.
@@ -84,7 +88,7 @@ def plot_discount_loss_rate(discount_analysis, output_dir):
     return save_fig(fig, output_dir, "chart1_discount_loss_rate.png")
 
 
-def plot_subcategory_discount_loss(subcategory_analysis, output_dir):
+def plot_subcategory_discount_loss(discount_analysis,subcategory_analysis, output_dir=None):
     """Compare loss rates and sample sizes by sub-category and discount band.
 
     Expected columns: Sub-Category, Discount_Band, Transactions, Loss_Rate.
@@ -151,7 +155,7 @@ def pd_is_missing(value):
     return value is None or (isinstance(value, float) and np.isnan(value))
 
 
-def plot_sales_seasonality(monthly_sales, output_dir):
+def plot_sales_seasonality(monthly_sales, output_dir=None):
     """Plot monthly sales for each year using a light-to-dark blue sequence.
 
     Expected columns: Year, Month (1-12), Sales (monthly total in USD).
@@ -190,7 +194,7 @@ def plot_sales_seasonality(monthly_sales, output_dir):
     return save_fig(fig, output_dir, "chart2_sales_seasonality.png")
 
 
-def plot_subcategory_profitability(subcategory_profit, output_dir):
+def plot_subcategory_profitability(subcategory_profit, output_dir=None):
     """Plot profit margins by sub-category, distinguishing losses and thin margins.
 
     Expected input: DataFrame indexed by Sub-Category with numeric Profit_Margin (%).
@@ -235,7 +239,7 @@ def plot_subcategory_profitability(subcategory_profit, output_dir):
     return save_fig(fig, output_dir, "chart3_subcategory_profitability.png")
 
 
-def plot_central_state_profitability(central_states, output_dir):
+def plot_central_state_profitability(central_states, output_dir=None):
     """Plot Central state margins and compare Illinois/Texas discounts with other states.
 
     Expected input: DataFrame indexed by State with Profit_Margin (%),
@@ -294,7 +298,7 @@ def plot_central_state_profitability(central_states, output_dir):
     return save_fig(fig, output_dir, "chart4_central_state_profitability.png")
 
 
-def plot_product_pareto(sorted_sales, output_dir):
+def plot_product_pareto(sorted_sales, output_dir=None):
     """Plot cumulative sales share by product ID-name combination.
 
     Expected columns: Product ID, Product Name, Sales. Each row must represent
