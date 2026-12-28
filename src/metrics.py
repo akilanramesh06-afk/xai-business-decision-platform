@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 def _calculate_metrics(df, group_columns):
@@ -63,3 +62,21 @@ def discount_band_metrics(df):
 def region_category_metrics(df):
     """Metrics grouped by region and category."""
     return _calculate_metrics(df, ["Region", "Category"])
+def region_metrics(df):
+    """Metrics grouped by region."""
+    return _calculate_metrics(df, ["Region"])
+
+def category_metrics(df):
+    """Metrics grouped by category."""
+    return _calculate_metrics(df, ["Category"])
+
+def summary_kpis(df):
+    """Headline KPIs, using the same formulas as the original dashboard."""
+    sales = df["Sales"].sum()
+    profit = df["Profit"].sum()
+    return {
+        "sales": sales,
+        "profit": profit,
+        "margin_pct": profit / sales * 100 if sales != 0 else 0,
+        "loss_rate_pct": df["Is_Loss"].mean() * 100 if len(df) else 0,
+    }
