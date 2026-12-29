@@ -2,7 +2,6 @@
 from pathlib import Path
 
 import pandas as pd
-import streamlit as st
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +14,6 @@ DATA_FILE = (
 )
 
 
-@st.cache_data
 def load_data():
     """Load and validate the cleaned Superstore dataset."""
 

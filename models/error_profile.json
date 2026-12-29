@@ -1,0 +1,1152 @@
+{
+    "metadata": {
+        "model": "Version 2 OLS",
+        "validation_method": "Monthly rolling-origin refit",
+        "validation_start": "2016-02-01",
+        "validation_end": "2016-12-01",
+        "minimum_training_observations_per_series": 24,
+        "residual_definition": "actual_sales - clipped_predicted_sales",
+        "percentiles": [
+            10,
+            90
+        ],
+        "source": "Day 14 M0 rolling-origin validation",
+        "series_prediction_count": 132,
+        "total_prediction_count": 11,
+        "series_count": 12
+    },
+    "series_level": {
+        "residual_p10": -2300.101694759186,
+        "residual_p90": 3614.312333649517,
+        "residuals": [
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 394.434,
+                "Predicted_Sales": 389.8312154823458,
+                "residual": 4.602784517654243
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 651.364,
+                "Predicted_Sales": 0.0,
+                "residual": 651.364
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 69.93,
+                "Predicted_Sales": 378.15723180735415,
+                "residual": -308.22723180735414
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 1364.807,
+                "Predicted_Sales": 1241.4837757213804,
+                "residual": 123.32322427861959
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 1564.584,
+                "Predicted_Sales": 945.6697252918037,
+                "residual": 618.9142747081963
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 220.43,
+                "Predicted_Sales": 1357.832221499687,
+                "residual": -1137.402221499687
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 1594.214,
+                "Predicted_Sales": 0.0,
+                "residual": 1594.214
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 3451.284,
+                "Predicted_Sales": 0.0,
+                "residual": 3451.284
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 10567.606000000002,
+                "Predicted_Sales": 0.0,
+                "residual": 10567.606000000002
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 572.096,
+                "Predicted_Sales": 1277.931612216247,
+                "residual": -705.835612216247
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 1127.118,
+                "Predicted_Sales": 815.9550125782164,
+                "residual": 311.16298742178355
+            },
+            {
+                "MonthDate": "2016-02-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 1400.9479999999999,
+                "Predicted_Sales": 1332.5936991451495,
+                "residual": 68.35430085485041
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 5019.5109999999995,
+                "Predicted_Sales": 3654.424080637349,
+                "residual": 1365.0869193626504
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 5030.656,
+                "Predicted_Sales": 3333.676492439897,
+                "residual": 1696.9795075601028
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 3103.646,
+                "Predicted_Sales": 3823.529266674983,
+                "residual": -719.8832666749827
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 4515.019,
+                "Predicted_Sales": 4721.674865197378,
+                "residual": -206.65586519737735
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 3807.4139999999998,
+                "Predicted_Sales": 4396.910235965686,
+                "residual": -589.4962359656865
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 8442.424,
+                "Predicted_Sales": 4833.154668772753,
+                "residual": 3609.2693312272477
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 643.652,
+                "Predicted_Sales": 3414.672469241369,
+                "residual": -2771.020469241369
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 2110.586,
+                "Predicted_Sales": 3206.3919088557354,
+                "residual": -1095.8059088557357
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 1483.9360000000001,
+                "Predicted_Sales": 4237.287178210365,
+                "residual": -2753.3511782103647
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 2622.91,
+                "Predicted_Sales": 4652.190760177373,
+                "residual": -2029.280760177373
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 6398.275,
+                "Predicted_Sales": 4352.394789497439,
+                "residual": 2045.8802105025607
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 8537.846,
+                "Predicted_Sales": 4902.360428903352,
+                "residual": 3635.4855710966476
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 2233.828,
+                "Predicted_Sales": 2409.2761461363875,
+                "residual": -175.44814613638755
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 3377.4739999999997,
+                "Predicted_Sales": 2119.492787515467,
+                "residual": 1257.9812124845325
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 1851.05,
+                "Predicted_Sales": 2573.858906557698,
+                "residual": -722.808906557698
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 3097.364,
+                "Predicted_Sales": 3405.3003258296208,
+                "residual": -307.9363258296207
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 3995.272,
+                "Predicted_Sales": 3077.477107573313,
+                "residual": 917.794892426687
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 10747.332,
+                "Predicted_Sales": 3879.138280145437,
+                "residual": 6868.193719854564
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 963.524,
+                "Predicted_Sales": 1734.5028942600695,
+                "residual": -770.9788942600695
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 1049.992,
+                "Predicted_Sales": 1521.767200639139,
+                "residual": -471.77520063913903
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 952.194,
+                "Predicted_Sales": 2044.9549014211589,
+                "residual": -1092.760901421159
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 6917.374,
+                "Predicted_Sales": 3302.5013327480087,
+                "residual": 3614.872667251991
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 2224.709,
+                "Predicted_Sales": 3211.939400821658,
+                "residual": -987.2304008216583
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 1339.9260000000002,
+                "Predicted_Sales": 3881.529409166062,
+                "residual": -2541.603409166062
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 4610.925,
+                "Predicted_Sales": 2026.9519773851673,
+                "residual": 2583.973022614833
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 4327.498,
+                "Predicted_Sales": 1789.1430051886612,
+                "residual": 2538.3549948113387
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 2805.542,
+                "Predicted_Sales": 2270.9826215175813,
+                "residual": 534.5593784824187
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 1606.324,
+                "Predicted_Sales": 3182.464269453296,
+                "residual": -1576.1402694532958
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 4319.44,
+                "Predicted_Sales": 2930.4239048601717,
+                "residual": 1389.016095139828
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 16663.519,
+                "Predicted_Sales": 3891.6942736698793,
+                "residual": 12771.82472633012
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 3982.04,
+                "Predicted_Sales": 1478.640581225208,
+                "residual": 2503.399418774792
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 3273.603,
+                "Predicted_Sales": 1179.6073988899693,
+                "residual": 2093.9956011100307
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 4704.59,
+                "Predicted_Sales": 1744.1828444109997,
+                "residual": 2960.4071555890005
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 4920.546,
+                "Predicted_Sales": 3309.6270014489014,
+                "residual": 1610.9189985510989
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 1114.661,
+                "Predicted_Sales": 2733.8205197516345,
+                "residual": -1619.1595197516344
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 4659.04,
+                "Predicted_Sales": 3252.819406721474,
+                "residual": 1406.220593278526
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 2419.7830000000004,
+                "Predicted_Sales": 2744.3577353253254,
+                "residual": -324.57473532532504
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 1419.718,
+                "Predicted_Sales": 2418.8736856287896,
+                "residual": -999.1556856287896
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 2713.647,
+                "Predicted_Sales": 2945.654269440503,
+                "residual": -232.00726944050302
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 2762.682,
+                "Predicted_Sales": 3612.8233641887277,
+                "residual": -850.141364188728
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 6492.164,
+                "Predicted_Sales": 3566.8450064856293,
+                "residual": 2925.3189935143705
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 2482.56,
+                "Predicted_Sales": 5386.994551757338,
+                "residual": -2904.434551757338
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 1266.86,
+                "Predicted_Sales": 2247.173386382041,
+                "residual": -980.313386382041
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 717.276,
+                "Predicted_Sales": 1882.0460830581985,
+                "residual": -1164.7700830581985
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 1471.749,
+                "Predicted_Sales": 2684.2655231226586,
+                "residual": -1212.5165231226586
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 6621.247,
+                "Predicted_Sales": 3696.8167362615,
+                "residual": 2924.4302637385003
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 2272.652,
+                "Predicted_Sales": 3042.7717212099474,
+                "residual": -770.1197212099473
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 9704.196,
+                "Predicted_Sales": 4042.120017230552,
+                "residual": 5662.075982769447
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 1950.762,
+                "Predicted_Sales": 2653.4093908317413,
+                "residual": -702.6473908317414
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 4242.706,
+                "Predicted_Sales": 2262.535884257666,
+                "residual": 1980.170115742334
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 2700.996,
+                "Predicted_Sales": 3055.91119992553,
+                "residual": -354.91519992553003
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 1622.704,
+                "Predicted_Sales": 3852.8626136905905,
+                "residual": -2230.1586136905908
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 3703.384,
+                "Predicted_Sales": 3845.5360306863377,
+                "residual": -142.15203068633764
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 3198.109,
+                "Predicted_Sales": 4208.8165050932885,
+                "residual": -1010.7075050932885
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 3677.04,
+                "Predicted_Sales": 2096.1874068777397,
+                "residual": 1580.8525931222603
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 1690.964,
+                "Predicted_Sales": 1741.8460674809135,
+                "residual": -50.88206748091352
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 1194.415,
+                "Predicted_Sales": 2491.4737072717257,
+                "residual": -1297.0587072717258
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 5818.013,
+                "Predicted_Sales": 4037.6451249904385,
+                "residual": 1780.3678750095614
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 3287.39,
+                "Predicted_Sales": 3375.2195268563773,
+                "residual": -87.82952685637747
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 6175.4800000000005,
+                "Predicted_Sales": 4666.33032359801,
+                "residual": 1509.1496764019903
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 1908.3927999999999,
+                "Predicted_Sales": 2703.8628481878845,
+                "residual": -795.4700481878847
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 1829.9080000000001,
+                "Predicted_Sales": 2606.276268553677,
+                "residual": -776.3682685536767
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 3244.254,
+                "Predicted_Sales": 3132.47940689883,
+                "residual": 111.77459310117001
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 3199.849,
+                "Predicted_Sales": 3791.837484229808,
+                "residual": -591.9884842298079
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 4534.272,
+                "Predicted_Sales": 3675.8543191021813,
+                "residual": 858.4176808978186
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 1530.836,
+                "Predicted_Sales": 4292.308825810482,
+                "residual": -2761.4728258104815
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 1083.9285,
+                "Predicted_Sales": 2385.134295812574,
+                "residual": -1301.2057958125738
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 1143.774,
+                "Predicted_Sales": 1915.0234779145956,
+                "residual": -771.2494779145957
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 822.308,
+                "Predicted_Sales": 2532.237832988048,
+                "residual": -1709.929832988048
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 6291.062,
+                "Predicted_Sales": 4102.857061126482,
+                "residual": 2188.2049388735177
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 1451.786,
+                "Predicted_Sales": 3585.3278215348646,
+                "residual": -2133.5418215348645
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 4075.0040000000004,
+                "Predicted_Sales": 4497.271996775789,
+                "residual": -422.267996775789
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 8933.4534,
+                "Predicted_Sales": 6050.9518103628925,
+                "residual": 2882.501589637108
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 4310.474,
+                "Predicted_Sales": 5728.9951463595735,
+                "residual": -1418.5211463595733
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 4259.278,
+                "Predicted_Sales": 6499.072002655936,
+                "residual": -2239.7940026559354
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 6028.317,
+                "Predicted_Sales": 7269.196634275289,
+                "residual": -1240.8796342752894
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 11701.128999999999,
+                "Predicted_Sales": 7074.658455837993,
+                "residual": 4626.470544162006
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 2533.046,
+                "Predicted_Sales": 7446.332039110572,
+                "residual": -4913.286039110571
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 4581.106,
+                "Predicted_Sales": 5483.829514678275,
+                "residual": -902.723514678275
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 2793.581,
+                "Predicted_Sales": 5174.347717990355,
+                "residual": -2380.7667179903547
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 4648.764,
+                "Predicted_Sales": 5787.886025722311,
+                "residual": -1139.1220257223113
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 7720.0045,
+                "Predicted_Sales": 7516.649653369737,
+                "residual": 203.35484663026273
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 4458.554,
+                "Predicted_Sales": 6765.356549437325,
+                "residual": -2306.802549437325
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 11442.318,
+                "Predicted_Sales": 7644.451587587571,
+                "residual": 3797.866412412428
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 825.774,
+                "Predicted_Sales": 2915.153091550999,
+                "residual": -2089.379091550999
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 4636.26,
+                "Predicted_Sales": 2124.3007752897915,
+                "residual": 2511.9592247102087
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 20370.318,
+                "Predicted_Sales": 2731.9032025963274,
+                "residual": 17638.41479740367
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 5347.6810000000005,
+                "Predicted_Sales": 3708.984620109453,
+                "residual": 1638.6963798905476
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 2868.656,
+                "Predicted_Sales": 3943.228436725255,
+                "residual": -1074.572436725255
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 6849.128000000001,
+                "Predicted_Sales": 3643.111851040068,
+                "residual": 3206.0161489599327
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 828.696,
+                "Predicted_Sales": 1955.1042666869073,
+                "residual": -1126.4082666869072
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 1237.218,
+                "Predicted_Sales": 1446.5627731167174,
+                "residual": -209.3447731167173
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 1099.32,
+                "Predicted_Sales": 2243.9730223550323,
+                "residual": -1144.6530223550324
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 4870.426,
+                "Predicted_Sales": 3879.731286227445,
+                "residual": 990.6947137725556
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 7539.660000000001,
+                "Predicted_Sales": 3224.439021249939,
+                "residual": 4315.2209787500615
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 3214.608,
+                "Predicted_Sales": 4532.474276959005,
+                "residual": -1317.8662769590046
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 8186.6948,
+                "Predicted_Sales": 6537.643287163433,
+                "residual": 1649.0515128365669
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 4393.066,
+                "Predicted_Sales": 6515.130680601422,
+                "residual": -2122.064680601422
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 4330.5560000000005,
+                "Predicted_Sales": 8366.009687801074,
+                "residual": -4035.453687801073
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 6612.935,
+                "Predicted_Sales": 7831.498367740363,
+                "residual": -1218.563367740363
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 4456.892,
+                "Predicted_Sales": 7360.199402801599,
+                "residual": -2903.307402801599
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 11912.261999999999,
+                "Predicted_Sales": 8372.40445604712,
+                "residual": 3539.8575439528795
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 5835.253,
+                "Predicted_Sales": 5790.287774840717,
+                "residual": 44.965225159282454
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 4230.192,
+                "Predicted_Sales": 5525.0289460543045,
+                "residual": -1294.8369460543045
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 5531.110000000001,
+                "Predicted_Sales": 6243.368820473033,
+                "residual": -712.2588204730328
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 11148.746,
+                "Predicted_Sales": 7802.716028446932,
+                "residual": 3346.0299715530673
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 7407.128,
+                "Predicted_Sales": 7698.769693719059,
+                "residual": -291.64169371905973
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 5367.131,
+                "Predicted_Sales": 8118.336325572085,
+                "residual": -2751.205325572085
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "Central",
+                "Category": "Furniture",
+                "Sales": 10481.718,
+                "Predicted_Sales": 6316.714179554448,
+                "residual": 4165.003820445553
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "Central",
+                "Category": "Office Supplies",
+                "Sales": 11256.023000000001,
+                "Predicted_Sales": 5737.890267523016,
+                "residual": 5518.132732476985
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "Central",
+                "Category": "Technology",
+                "Sales": 3597.58,
+                "Predicted_Sales": 6495.654357140728,
+                "residual": -2898.0743571407284
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "East",
+                "Category": "Furniture",
+                "Sales": 9121.301,
+                "Predicted_Sales": 7261.009437363676,
+                "residual": 1860.2915626363238
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "East",
+                "Category": "Office Supplies",
+                "Sales": 11776.133,
+                "Predicted_Sales": 6769.327160878508,
+                "residual": 5006.805839121492
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "East",
+                "Category": "Technology",
+                "Sales": 6747.766,
+                "Predicted_Sales": 7927.143790668805,
+                "residual": -1179.3777906688056
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "South",
+                "Category": "Furniture",
+                "Sales": 2683.944,
+                "Predicted_Sales": 5456.61180329284,
+                "residual": -2772.66780329284
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "South",
+                "Category": "Office Supplies",
+                "Sales": 5302.3240000000005,
+                "Predicted_Sales": 4994.249195210117,
+                "residual": 308.0748047898833
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "South",
+                "Category": "Technology",
+                "Sales": 2910.754,
+                "Predicted_Sales": 5824.56603038142,
+                "residual": -2913.8120303814203
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "West",
+                "Category": "Furniture",
+                "Sales": 14391.751999999999,
+                "Predicted_Sales": 7516.897782103739,
+                "residual": 6874.85421789626
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "West",
+                "Category": "Office Supplies",
+                "Sales": 9663.086,
+                "Predicted_Sales": 6940.841545621319,
+                "residual": 2722.2444543786805
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "Region": "West",
+                "Category": "Technology",
+                "Sales": 9066.662,
+                "Predicted_Sales": 7593.3766747464115,
+                "residual": 1473.2853252535888
+            }
+        ]
+    },
+    "total_level": {
+        "residual_p10": -6749.427671261161,
+        "residual_p90": 23338.77837609306,
+        "residuals": [
+            {
+                "MonthDate": "2016-02-01",
+                "actual": 22978.815000000002,
+                "predicted": 7739.454493742184,
+                "residual": 15239.360506257817
+            },
+            {
+                "MonthDate": "2016-03-01",
+                "actual": 51715.875,
+                "predicted": 49528.66714457369,
+                "residual": 2187.2078554263135
+            },
+            {
+                "MonthDate": "2016-04-01",
+                "actual": 38750.039000000004,
+                "predicted": 33161.73869281402,
+                "residual": 5588.300307185986
+            },
+            {
+                "MonthDate": "2016-05-01",
+                "actual": 56987.728,
+                "predicted": 29790.357804522944,
+                "residual": 27197.37019547706
+            },
+            {
+                "MonthDate": "2016-06-01",
+                "actual": 40344.53400000001,
+                "predicted": 38270.74208009121,
+                "residual": 2073.791919908799
+            },
+            {
+                "MonthDate": "2016-07-01",
+                "actual": 39261.963,
+                "predicted": 38287.77378156036,
+                "residual": 974.189218439642
+            },
+            {
+                "MonthDate": "2016-08-01",
+                "actual": 31115.374300000003,
+                "predicted": 39220.47163893522,
+                "residual": -8105.097338935215
+            },
+            {
+                "MonthDate": "2016-09-01",
+                "actual": 73410.0249,
+                "predicted": 78441.72713738783,
+                "residual": -5031.702237387828
+            },
+            {
+                "MonthDate": "2016-10-01",
+                "actual": 59687.745,
+                "predicted": 36348.96662390694,
+                "residual": 23338.77837609306
+            },
+            {
+                "MonthDate": "2016-11-01",
+                "actual": 79411.96579999999,
+                "predicted": 86161.39347126115,
+                "residual": -6749.427671261161
+            },
+            {
+                "MonthDate": "2016-12-01",
+                "actual": 96999.043,
+                "predicted": 78834.28222448502,
+                "residual": 18164.76077551498
+            }
+        ]
+    }
+}

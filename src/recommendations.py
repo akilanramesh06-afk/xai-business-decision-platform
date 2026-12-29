@@ -10,6 +10,8 @@ from src.features import add_features, build_monthly_panel
 from src.metrics import discount_band_metrics, state_metrics, subcategory_metrics
 from src.rules import run_all_rules
 from src.train import predict_sales
+from src.forecast import load_artifacts, forecast_next_month
+from src.features import add_features, build_monthly_panel
 
 MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
 
@@ -23,47 +25,25 @@ RULES_CONFIG = {
 
 
 
+
 def build_forecast_metrics(df, model_dir=MODEL_DIR):
-    """Forecast the month after the latest available month."""
+    """Build recommendation metrics using the shared forecast pipeline."""
 
     panel = add_features(build_monthly_panel(df))
 
-    latest = (
-        panel.sort_values("MonthDate")
-        .groupby(["Region", "Category"], as_index=False)
-        .tail(1)
+    model, features = load_artifacts(model_dir)
+
+    series_forecasts, total = forecast_next_month(
+        panel=panel,
+        model=model,
+        features=features,
     )
-
-    latest_month = pd.Timestamp(latest["MonthDate"].max())
-    forecast_month = latest_month + pd.offsets.MonthBegin(1)
-
-    rows = latest[["Region", "Category"]].copy()
-
-    # Use the latest observed sales as the previous-month feature.
-    rows["prev_month_sales"] = latest["Sales"].to_numpy()
-
-    # Derive the forecast month and trend index dynamically.
-    rows["Month"] = forecast_month.month
-    rows["t"] = latest["t"].to_numpy() + 1
-
-    features = json.loads(
-        (Path(model_dir) / "features.json").read_text("utf-8")
-    )
-
-    X = pd.get_dummies(
-        rows,
-        columns=["Region", "Category", "Month"],
-        dtype=int
-    )
-
-    X = X.reindex(columns=features, fill_value=0)
-
-    model = joblib.load(Path(model_dir) / "sales_model.joblib")
-    forecast = predict_sales(model, X).sum()
 
     totals = panel.groupby("MonthDate")["Sales"].sum()
 
-    # Compare with the same calendar month in the previous year.
+    forecast_month = pd.Timestamp(total["forecast_month"])
+    forecast = total["forecast"]
+
     comparison_month = forecast_month - pd.DateOffset(years=1)
 
     if comparison_month not in totals.index:
@@ -72,10 +52,8 @@ def build_forecast_metrics(df, model_dir=MODEL_DIR):
             f"{comparison_month:%B %Y}: previous-year data is unavailable."
         )
 
-    last_year = totals.loc[comparison_month]
-
-    # Calculate the average of the latest three complete months.
-    trailing = totals.tail(3).mean()
+    last_year = float(totals.loc[comparison_month])
+    trailing = float(totals.tail(3).mean())
 
     return pd.DataFrame([{
         "forecast_month": forecast_month,
