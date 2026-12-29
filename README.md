@@ -713,3 +713,80 @@ GitHub: [akilanramesh06-afk](https://github.com/akilanramesh06-afk)
 ---
 **Project:** XAI Business Decision Platform
 **Focus:** Data Analytics | Business Intelligence | Machine Learning | Explainable AI
+## Forecasting Pipeline
+
+The project includes a shared forecasting pipeline implemented in `src/forecast.py`.
+
+The pipeline provides:
+- Model artifact loading and feature validation.
+- Consistent feature construction during inference.
+- Monthly sales forecasting for 12 Region × Category combinations.
+- Non-negative forecast outputs.
+- Aggregation of individual series forecasts into total sales.
+- Reusable forecasting logic across the Prediction and Recommendation modules.
+
+The forecasting pipeline uses a Linear Regression model with time trend, previous-month sales, Region, Category and Month features.
+
+## Forecast Error Analysis
+
+Historical forecast errors are analysed using rolling-origin validation.
+
+The error-profile generation process is implemented in:
+
+`src/build_error_profile.py`
+
+The generated residual distributions are saved in:
+
+`models/error_profile.json`
+
+Historical residual percentiles are used to calculate indicative forecast ranges. These ranges represent historical error behaviour and should not be interpreted as guaranteed prediction intervals.
+
+## Explainable AI
+
+The project integrates SHAP (SHapley Additive exPlanations) to improve model interpretability.
+
+The Explainable AI module provides:
+
+- Local explanations for individual Region × Category forecasts.
+- SHAP contribution values for individual model features.
+- Grouped global feature importance.
+- Human-readable explanations of forecast contributions.
+- SHAP additivity validation.
+
+The grouped feature analysis considers:
+- Region
+- Category
+- Month
+- Time Trend
+- Previous Month Sales
+
+## Testing and Validation
+
+Automated tests are implemented using `pytest`.
+
+The test suite covers:
+
+- Business KPI calculations.
+- Business recommendation rules.
+- Forecast generation and aggregation.
+- Forecast consistency between application modules.
+- Day 14 rolling-origin prediction parity.
+- SHAP additivity.
+- Dashboard rendering and functionality.
+
+Run the complete test suite from the project root:
+
+```bash
+python -m pytest -v
+```
+
+Latest validation result: **42 tests passed**.
+
+## Data Loading and Caching
+
+Data-loading logic is separated from the Streamlit application.
+
+- `src/data.py` handles data loading.
+- `app/app.py` handles Streamlit-level caching using `st.cache_data`.
+
+This separation keeps the source modules independent of the dashboard framework and makes them easier to test.

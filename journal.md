@@ -1139,3 +1139,97 @@ Added `pytest.ini` with the test directory and verbose output configuration.
 5. How do you test a Streamlit application?
 6. Why is the Matplotlib `Agg` backend useful for automated testing?
 7. How does the dashboard help managers move from descriptive analytics to prescriptive analytics?
+# Day 17 – Shared Forecasting Pipeline, Explainability Integration and Testing
+
+## Objectives
+- Integrate a shared forecasting pipeline across the application.
+- Ensure Prediction and Recommendation pages use consistent forecast calculations.
+- Implement historical error-profile analysis.
+- Integrate SHAP-based explainability.
+- Add automated tests to validate forecasting and dashboard consistency.
+
+## Work Completed
+
+### 1. Shared Forecasting Pipeline
+- Created `src/forecast.py` to centralize forecasting functionality.
+- Implemented reusable functions for loading model artifacts, generating feature rows and forecasting the next month.
+- Integrated the shared forecasting logic into `src/recommendations.py` and the Streamlit application.
+- Ensured forecasts are generated for all 12 Region × Category combinations.
+
+### 2. Forecast Error Profile
+- Created `src/build_error_profile.py`.
+- Generated historical residual distributions using rolling-origin validation.
+- Saved the resulting error profile to `models/error_profile.json`.
+- Used historical residual percentiles to provide indicative forecast ranges.
+
+### 3. SHAP Explainability
+- Integrated SHAP-based local and global explanations into the Explainable AI dashboard.
+- Implemented grouped feature contributions for Region, Category, Month, Time Trend and Previous Month Sales.
+- Verified SHAP additivity for all 12 forecast series.
+- Generated the grouped global feature-importance chart at `reports/figures/global_shap_grouped_importance.png`.
+
+### 4. Caching Refactor
+- Removed the Streamlit dependency from `src/data.py`.
+- Moved data caching into the application layer using `st.cache_data`.
+- Verified that the data-loading function works independently of Streamlit.
+
+### 5. Forecasting Parity and Bug Fix
+- Added a regression test comparing the shared forecasting pipeline with the original Day 14 rolling-origin prediction.
+- Identified a categorical encoding issue involving `Month_12`.
+- Fixed the feature construction by explicitly preserving the training categories during inference.
+- Confirmed that the Day 14 and shared feature matrices now match exactly.
+
+## Testing and Validation
+
+Executed the complete test suite:
+
+`python -m pytest -v`
+
+**Result: 42 passed in 15.84 seconds.**
+
+Verified:
+- Forecast generation for all 12 series.
+- Forecast totals equal the sum of individual series.
+- January 2018 baseline forecast remains consistent.
+- Prediction and Recommendation pages produce matching forecasts.
+- SHAP additivity across all 12 series.
+- Day 14 rolling-origin prediction parity.
+- Dashboard rendering and business-rule functionality.
+
+## Files Created or Updated
+
+**Created**
+- `src/forecast.py`
+- `src/build_error_profile.py`
+- `models/error_profile.json`
+- `tests/test_forecast.py`
+- `reports/figures/global_shap_grouped_importance.png`
+
+**Updated**
+- `app/app.py`
+- `src/data.py`
+- `src/recommendations.py`
+- `tests/test_dashboard.py`
+
+## Challenges Faced
+The shared forecasting pipeline initially produced incorrect December 2017 predictions. Investigation showed that one-hot encoding dropped the `Month_12` feature because inference data contained only December observations.
+
+The issue was resolved by preserving the complete categorical feature definitions during inference. The resulting feature matrix matched the original Day 14 feature matrix exactly.
+
+## Key Learning
+- Importance of maintaining identical feature engineering during model training and inference.
+- How categorical encoding can introduce prediction inconsistencies.
+- How rolling-origin validation can evaluate time-series forecasting.
+- How SHAP explains individual predictions and global model behaviour.
+- Importance of regression testing when refactoring shared application logic.
+
+## Day 17 Outcome
+Successfully integrated a reusable forecasting pipeline, historical error-profile analysis and SHAP explainability into the business decision platform.
+
+The complete automated test suite passed with **42/42 tests**.
+
+## Next Steps
+- Review and improve README documentation.
+- Review project dependencies and remove unnecessary packages.
+- Update architecture and data-flow documentation.
+- Perform final application testing and prepare the project for presentation.
