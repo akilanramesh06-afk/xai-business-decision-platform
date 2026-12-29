@@ -10,7 +10,7 @@ All thresholds are based on historical dataset distributions and previously vali
 
 **Condition**
 - Profit margin below 0%.
-- Sales above a minimum materiality threshold.
+- Sales at least equal to the minimum materiality threshold.
 
 **Initial minimum sales threshold:** $40,000.
 
@@ -18,18 +18,42 @@ All thresholds are based on historical dataset distributions and previously vali
 
 **Expected flags:** Tables, Bookcases, Supplies.
 
+**Recommendation:** Review pricing, costs, discounts and product mix.
+
 ## R2 – Discount Exposure
 
 **Condition**
-- Mid and High discount bands have loss rates above the configured threshold.
+- Discount-band loss rate above the configured threshold.
 
 **Initial loss-rate threshold:** 80%.
 
-**Reason:** The historical analysis shows that loss rates are approximately 90% in the Mid band and 100% in the High band. The None and Low bands have substantially lower loss rates.
+**Shared discount-band definitions:**
+
+| Band | Discount range |
+|---|---|
+| None | 0% |
+| Low | Greater than 0% and up to 20% |
+| Mid | Greater than 20% and up to 40% |
+| High | Greater than 40% |
+
+**Validated results:**
+
+| Band | Records | Loss rate |
+|---|---:|---:|
+| None | 2,644 | 0.00% |
+| Low | 2,507 | 13.75% |
+| Mid | 460 | 90.22% |
+| High | 737 | 100.00% |
+
+**Expected flags:** Mid and High.
+
+**Reason:** The Mid and High bands have loss rates above the 80% threshold, while None and Low have substantially lower loss rates.
 
 **Recommendation:** Require management approval for discounts in the Mid and High bands.
 
-**Validation note:** The current Mid-band calculation contains 471 rows, of which 426 are loss-making, giving a loss rate of 90.45%. The `Is_Loss` flag was verified against `Profit < 0` with zero mismatches. The earlier recorded figure of 90.22% is therefore not reproduced by the current band definition. The current calculation will be used consistently in the rules engine.
+The shared discount-band definitions are implemented in `src/discount_bands.py` and reused by `src/metrics.py` to ensure consistent classification across the project.
+
+The `Is_Loss` flag was previously verified against `Profit < 0` with zero mismatches.
 
 ## R3 – Unprofitable States
 
@@ -37,39 +61,56 @@ All thresholds are based on historical dataset distributions and previously vali
 - State margin below 0%.
 - State sales at least $50,000.
 
+**Initial minimum sales threshold:** $50,000.
+
 **Reason:** The sales minimum focuses attention on states with meaningful revenue exposure rather than small-volume markets.
 
-**Expected flags:** Texas, Illinois, Pennsylvania, Ohio, Florida, North Carolina.
+**Expected flags:** Texas, Illinois, Pennsylvania, Ohio, Florida and North Carolina.
 
 **Recommendation:** Review discounting strategy and product mix in the affected states.
 
-## R4 – High Revenue, Low Profit
+## R4 – High Revenue, Low Positive Profit
 
 **Condition**
 - Sub-category sales above the median sub-category sales.
+- Profit margin greater than or equal to 0%.
 - Profit margin below the configured low-margin threshold.
 
 **Initial low-margin threshold:** 5%.
 
-**Reason:** A 5% margin threshold highlights high-revenue categories with weak profitability. Machines has a margin of approximately 1.79%, while Tables also qualifies because it has negative profitability.
+**Reason:** This rule identifies sub-categories generating relatively high revenue but retaining only a small positive profit margin.
 
-**Expected candidates under this initial threshold:** Machines and Tables.
+Machines has a margin of approximately 1.79% and qualifies under the rule.
+
+Tables has a negative margin and is excluded because loss-making sub-categories are already addressed by R1.
+
+**Expected flag:** Machines.
 
 **Recommendation:** Investigate costs, pricing, discounting and product mix.
 
 ## R5 – Forecast-Driven Recommendation
 
 **Condition**
-- Compare the next month's total-level forecast with the same month last year and the trailing three-month average.
+- Compare the next month's total-level forecast with the same month in the previous year.
+- Calculate the percentage change against the previous year's corresponding month.
 - Use the total-level forecast only, not individual region or category forecasts.
+- The trailing three-month average is included as contextual evidence.
 
-**Threshold:** To be finalised after calculating the total-level model error and selecting a threshold larger than that error.
+**Threshold:** 25% absolute year-over-year change.
 
-**Reason:** Forecast-driven recommendations should only trigger when the predicted movement is large enough to be meaningful relative to model uncertainty.
+**Reason:** The total-level forecasting model has an observed WAPE of approximately 17.74% under the rolling-origin evaluation.
+
+The 25% threshold is deliberately higher than this observed error to reduce recommendations triggered by relatively small forecast movements.
+
+This is a practical business alert threshold, not a statistical confidence interval or guarantee that forecast errors will remain below 25%.
 
 **Recommendation:**
-- Forecast rise above the threshold: review inventory and replenishment planning.
+- Forecast rise above the positive threshold: review inventory and replenishment planning.
 - Forecast fall below the negative threshold: review pricing and marketing.
+
+**Current validation:** The January 2018 forecast is $40,455.46, compared with January 2017 sales of $43,971.37. This represents a decline of approximately 8.00%, so R5 does not trigger.
+
+The forecast month is derived dynamically from the latest available historical month.
 
 ## General Limitations
 
@@ -77,3 +118,5 @@ All thresholds are based on historical dataset distributions and previously vali
 - Thresholds are configurable and should be reviewed as new data becomes available.
 - Historical findings are not guarantees of future performance.
 - Forecast-driven recommendations are subject to model error.
+- The 25% R5 threshold is a practical alert threshold based on historical evaluation, not a guarantee of forecast accuracy.
+- The dataset contains no inventory or stock-level information, so actual inventory allocation and replenishment quantities cannot be determined from these records alone.

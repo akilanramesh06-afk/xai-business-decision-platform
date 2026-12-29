@@ -148,6 +148,7 @@ def run_all_rules(metrics, cfg):
     ]
 
     return pd.DataFrame(records, columns=columns)
+
 def rule_r5_forecast_change(forecast_metrics, cfg):
     """
     Flag significant forecast changes against the
@@ -165,13 +166,14 @@ def rule_r5_forecast_change(forecast_metrics, cfg):
     if abs(change) <= threshold:
         return []
 
+    forecast_month = pd.Timestamp(row["forecast_month"])
     direction = "decline" if change < 0 else "growth"
 
     return [
         _record(
             "R5",
             "Total",
-            "January 2018",
+            forecast_month.strftime("%B %Y"),
             (
                 f"Forecast: ${row['forecast_sales']:,.2f}; "
                 f"last-year sales: ${row['last_year_sales']:,.2f}; "

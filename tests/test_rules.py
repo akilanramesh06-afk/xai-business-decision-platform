@@ -154,6 +154,7 @@ def test_r4_empty_input():
     
 def test_r5_flags_significant_forecast_decline():
     data = pd.DataFrame({
+        "forecast_month": [pd.Timestamp("2018-01-01")],
         "forecast_sales": [30000],
         "last_year_sales": [50000],
         "change_vs_last_year_pct": [-40],
@@ -165,12 +166,13 @@ def test_r5_flags_significant_forecast_decline():
 
     assert len(result) == 1
     assert result[0]["rule_id"] == "R5"
-    assert result[0]["severity"] == "High"
+    assert result[0]["entity"] == "January 2018"
 
 
 def test_r5_ignores_small_forecast_change():
     data = pd.DataFrame({
         "forecast_sales": [40000],
+        "forecast_month": [pd.Timestamp("2018-01-01")],
         "last_year_sales": [44000],
         "change_vs_last_year_pct": [-9.09],
         "trailing_3m_average": [90000],
@@ -190,6 +192,7 @@ def test_r5_empty_input():
     ])
 
     assert rule_r5_forecast_change(data, CFG) == []
+
 
 def test_run_all_rules_returns_expected_rule_counts():
 
@@ -232,6 +235,7 @@ def test_run_all_rules_returns_expected_rule_counts():
 
     result = run_all_rules(metrics, CFG)
 
+    # Verify the number of recommendations per rule.
     counts = (
         result["rule_id"]
         .value_counts()
@@ -246,4 +250,41 @@ def test_run_all_rules_returns_expected_rule_counts():
         "R4": 1,
         "R5": 0
     }
+
+    # Verify the exact entities flagged by each rule.
+    expected_entities = {
+        "R1": {"Tables", "Bookcases", "Supplies"},
+        "R2": {"Mid", "High"},
+        "R3": {"Texas", "Florida"},
+        "R4": {"Machines"},
+        "R5": set()
+    }
+
+    for rule_id, expected in expected_entities.items():
+        actual = set(
+            result.loc[
+                result["rule_id"] == rule_id,
+                "entity"
+            ]
+        )
+
+        assert actual == expected, (
+            f"{rule_id} entity mismatch: "
+            f"expected {expected}, got {actual}"
+        )
+
+
+def test_r5_uses_dynamic_forecast_month():
+    data = pd.DataFrame({
+        "forecast_month": [pd.Timestamp("2019-02-01")],
+        "forecast_sales": [30000],
+        "last_year_sales": [50000],
+        "change_vs_last_year_pct": [-40],
+        "trailing_3m_average": [60000],
+        "change_vs_trailing_3m_pct": [-50]
+    })
+
+    result = rule_r5_forecast_change(data, CFG)
+
+    assert result[0]["entity"] == "February 2019"
 

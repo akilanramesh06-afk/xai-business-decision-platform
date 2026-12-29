@@ -1,4 +1,5 @@
 import pandas as pd
+from .discount_bands import add_discount_band
 
 def _calculate_metrics(df, group_columns):
     """Calculate common business metrics for each group."""
@@ -8,7 +9,7 @@ def _calculate_metrics(df, group_columns):
         .agg(
             sales=("Sales", "sum"),
             profit=("Profit", "sum"),
-            transactions=("Order ID", "nunique"),
+            orders=("Order ID", "nunique"),
             average_discount=("Discount", "mean")
         )
         .reset_index()
@@ -29,24 +30,9 @@ def state_metrics(df):
     return _calculate_metrics(df, ["State"])
 
 def discount_band_metrics(df):
-    """Metrics grouped by discount band."""
+    """Metrics grouped by the shared discount-band definitions."""
 
-    data = df.copy()
-
-    conditions = [
-        data["Discount"] == 0,
-        (data["Discount"] > 0) & (data["Discount"] <= 0.2),
-        (data["Discount"] > 0.2) & (data["Discount"] < 0.5),
-        data["Discount"] >= 0.5
-    ]
-
-    labels = ["None", "Low", "Mid", "High"]
-
-    data["Discount_Band"] = pd.cut(
-        data["Discount"],
-        bins=[-0.001, 0, 0.2, 0.4999, 1],
-        labels=labels
-    )
+    data = add_discount_band(df)
 
     result = _calculate_metrics(data, ["Discount_Band"])
 
@@ -57,7 +43,11 @@ def discount_band_metrics(df):
         .reset_index(name="loss_rate_pct")
     )
 
-    return result.merge(loss_rates, on="Discount_Band", how="left")
+    return result.merge(
+        loss_rates,
+        on="Discount_Band",
+        how="left"
+    )
 
 def region_category_metrics(df):
     """Metrics grouped by region and category."""

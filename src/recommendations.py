@@ -22,40 +22,76 @@ RULES_CONFIG = {
 }
 
 
-def build_forecast_metrics(df, model_dir=MODEL_DIR):
-    """Total January 2018 forecast compared with history (read-only model use)."""
-    panel = add_features(build_monthly_panel(df))
-    latest = panel.sort_values("MonthDate").groupby(
-        ["Region", "Category"], as_index=False).tail(1)
 
-    # The model and R5 label are specific to a history ending December 2017.
-    if latest["MonthDate"].max() != pd.Timestamp("2017-12-01"):
-        raise ValueError("R5 expects data ending in December 2017.")
+def build_forecast_metrics(df, model_dir=MODEL_DIR):
+    """Forecast the month after the latest available month."""
+
+    panel = add_features(build_monthly_panel(df))
+
+    latest = (
+        panel.sort_values("MonthDate")
+        .groupby(["Region", "Category"], as_index=False)
+        .tail(1)
+    )
+
+    latest_month = pd.Timestamp(latest["MonthDate"].max())
+    forecast_month = latest_month + pd.offsets.MonthBegin(1)
 
     rows = latest[["Region", "Category"]].copy()
-    rows["prev_month_sales"] = latest["Sales"]
-    rows["Month"] = 1
-    rows["t"] = 48
 
-    features = json.loads((Path(model_dir) / "features.json").read_text("utf-8"))
-    # No drop_first: reindex keeps exactly the trained columns. (With a single
-    # forecast month, drop_first would discard it; January is the baseline.)
-    X = pd.get_dummies(rows, columns=["Region", "Category", "Month"], dtype=int)
+    # Use the latest observed sales as the previous-month feature.
+    rows["prev_month_sales"] = latest["Sales"].to_numpy()
+
+    # Derive the forecast month and trend index dynamically.
+    rows["Month"] = forecast_month.month
+    rows["t"] = latest["t"].to_numpy() + 1
+
+    features = json.loads(
+        (Path(model_dir) / "features.json").read_text("utf-8")
+    )
+
+    X = pd.get_dummies(
+        rows,
+        columns=["Region", "Category", "Month"],
+        dtype=int
+    )
+
     X = X.reindex(columns=features, fill_value=0)
+
     model = joblib.load(Path(model_dir) / "sales_model.joblib")
     forecast = predict_sales(model, X).sum()
 
     totals = panel.groupby("MonthDate")["Sales"].sum()
-    last_year = totals.loc["2017-01-01"]
-    trailing = totals.loc["2017-10-01":"2017-12-01"].mean()
+
+    # Compare with the same calendar month in the previous year.
+    comparison_month = forecast_month - pd.DateOffset(years=1)
+
+    if comparison_month not in totals.index:
+        raise ValueError(
+            f"Cannot compare {forecast_month:%B %Y} with "
+            f"{comparison_month:%B %Y}: previous-year data is unavailable."
+        )
+
+    last_year = totals.loc[comparison_month]
+
+    # Calculate the average of the latest three complete months.
+    trailing = totals.tail(3).mean()
 
     return pd.DataFrame([{
+        "forecast_month": forecast_month,
         "forecast_sales": forecast,
         "last_year_sales": last_year,
-        "change_vs_last_year_pct": (forecast - last_year) / last_year * 100,
+        "change_vs_last_year_pct": (
+            (forecast - last_year) / last_year * 100
+            if last_year != 0 else 0
+        ),
         "trailing_3m_average": trailing,
-        "change_vs_trailing_3m_pct": (forecast - trailing) / trailing * 100,
+        "change_vs_trailing_3m_pct": (
+            (forecast - trailing) / trailing * 100
+            if trailing != 0 else 0
+        ),
     }])
+
 
 
 def generate_recommendations(df):
