@@ -1,3 +1,4 @@
+
 # Python environment
 venv/
 .venv/
@@ -5,6 +6,7 @@ venv/
 # Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -12,10 +14,15 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
+!.env.example
 
 # Dataset files
 data/raw/
 data/clean/
+
+# Local AI assistant configuration
+.agents/
+.claude/
 
 # Temporary files
 *.log

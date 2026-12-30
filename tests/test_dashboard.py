@@ -1,15 +1,25 @@
-from pathlib import Path
 
 import pytest
 import os
 os.environ["MPLBACKEND"] = "Agg"
 from streamlit.testing.v1 import AppTest
-
+from pathlib import Path
 from src.data import load_data
 from src.metrics import region_metrics, summary_kpis
 from src.recommendations import generate_recommendations
 
 APP = str(Path(__file__).resolve().parent.parent / "app" / "app.py")
+DATA_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "clean"
+    / "superstore_clean.csv"
+)
+
+pytestmark = pytest.mark.skipif(
+    not DATA_FILE.is_file(),
+    reason="Required Superstore dataset is not available"
+)
 
 
 def test_kpis_match_baseline():
@@ -56,8 +66,12 @@ def test_prediction_page_renders_forecast():
         for value in metric_values
     )
 
-    # Confirm forecast chart is rendered
-    assert len(app.get("imgs")) >= 0
+    # Confirm the main forecast section appears
+    headings = [
+        element.value for element in app.subheader
+    ]
+
+    assert "Overall Business Forecast" in headings
 
 
 def test_explainable_ai_page_renders():
@@ -70,46 +84,7 @@ def test_explainable_ai_page_renders():
     # Confirm forecast metric is present
     assert len(app.metric) >= 1
 
-    # Confirm SHAP explanation sections appear
-    markdown_text = " ".join(
-        element.value
-        for element in app.markdown
-        if hasattr(element, "value")
-    )
-
-    assert "Global Feature Importance" in markdown_text
-    assert "Detailed feature contributions" in markdown_text
-
-
-def test_prediction_page_renders_forecast():
-    app = AppTest.from_file(APP, default_timeout=120).run()
-
-    app.radio[0].set_value("Prediction").run()
-
-    assert not app.exception
-
-    metric_values = [metric.value for metric in app.metric]
-
-    assert any(
-        "$40,455.46" in str(value)
-        for value in metric_values
-    )
-
-    assert any(
-        "Overall Business Forecast" in str(element.value)
-        for element in app.subheader
-    )
-
-
-def test_explainable_ai_page_renders():
-    app = AppTest.from_file(APP, default_timeout=120).run()
-
-    app.radio[0].set_value("Explainable AI").run()
-
-    assert not app.exception
-
-    assert len(app.metric) >= 1
-
+    # Confirm the explanation sections appear
     headings = [
         element.value for element in app.subheader
     ]
@@ -118,6 +93,11 @@ def test_explainable_ai_page_renders():
     assert "What influenced this forecast?" in headings
     assert "Global Feature Importance" in headings
     assert "Detailed feature contributions" in headings
+
+
+
+
+
 def test_prediction_page_matches_recommendation_forecast():
     from src.recommendations import build_forecast_metrics
 
@@ -140,3 +120,39 @@ def test_prediction_page_matches_recommendation_forecast():
 
     assert expected_display in metric_values
 
+def test_home_page_renders():
+    app = AppTest.from_file(APP, default_timeout=60).run()
+
+    assert not app.exception
+
+    page_text = "\n".join(
+    element.value
+    for element in app.get("header")
+    if hasattr(element, "value")
+)
+
+    assert len(app.metric) >= 4
+
+def test_new_dashboard_pages_render():
+    app = AppTest.from_file(APP, default_timeout=60).run()
+
+    pages = [
+        "Sales Analytics",
+        "Product Analysis",
+        "Regional Analysis",
+    ]
+
+    for page in pages:
+        navigation = next(
+            radio for radio in app.radio
+            if radio.label == "Navigation"
+        )
+
+        matching_option = next(
+            option for option in navigation.options
+            if page in option
+        )
+
+        navigation.set_value(matching_option).run()
+
+        assert not app.exception, f"{page} failed to render"

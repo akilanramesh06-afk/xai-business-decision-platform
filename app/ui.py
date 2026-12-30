@@ -60,3 +60,6 @@ def recommendation_card(row):
 
 def money(value):
     return f"-${abs(value):,.2f}" if value < 0 else f"${value:,.2f}"
+def percentage(value, decimals=2):
+    """Format a numeric value as a percentage."""
+    return f"{value:.{decimals}f}%"

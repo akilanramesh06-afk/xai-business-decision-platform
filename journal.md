@@ -1233,3 +1233,194 @@ The complete automated test suite passed with **42/42 tests**.
 - Review project dependencies and remove unnecessary packages.
 - Update architecture and data-flow documentation.
 - Perform final application testing and prepare the project for presentation.
+## Day 18 - Modular Streamlit Application, Analytics and Final Validation
+
+**Date:** 31 December 2026
+
+### 1. Objectives
+
+- Restructure the Streamlit application into a modular architecture.
+- Complete the eight dashboard pages.
+- Implement consistent global filtering.
+- Improve dashboard usability and presentation.
+- Expand automated testing and perform final validation.
+- Prepare application screenshots and update project documentation.
+
+### 2. What I Built
+
+**Task 1: Modular Application Architecture**
+
+Restructured the application into separate modules:
+
+- `app/app.py` - Main application entry point and navigation.
+- `app/services.py` - Shared data loading, caching, filtering and service functions.
+- `app/ui.py` - Reusable UI components.
+- `app/charts.py` - Reusable chart components.
+- `app/views/` - Individual dashboard page implementations.
+
+The main application file was reduced to fewer than 100 lines.
+
+**Task 2: Home Page**
+
+Implemented an executive dashboard containing:
+
+- Total Sales, Total Profit, Profit Margin and Loss Rate KPIs.
+- Five dynamically generated business insights.
+- Dataset scope and historical period.
+- Methodology and model limitations.
+- Dashboard navigation guide.
+
+**Task 3: Sales Analytics**
+
+Implemented:
+
+- Monthly sales and profit trend analysis.
+- Month-year heatmap.
+- Annual sales and profit summaries.
+- Year-over-year sales growth.
+- Segment and Ship Mode breakdowns.
+- Filtered monthly CSV download.
+
+**Task 4: Product Analysis**
+
+Implemented:
+
+- Subcategory profitability analysis.
+- Top and bottom products by profit.
+- Discount-band loss-rate analysis.
+- Subcategory versus discount-band heatmap.
+- Product search and ranking controls.
+
+Product aggregation uses Product ID to avoid incorrect product counts.
+
+**Task 5: Regional Analysis**
+
+Implemented:
+
+- Region-category profit margin heatmap.
+- State-level profitability analysis.
+- Average discount comparison between profitable and loss-making states.
+- Dynamic findings for the Central region.
+
+**Task 6: Global Filter Consistency**
+
+Implemented a shared `apply_filters()` function supporting:
+
+- Year
+- Region
+- Category
+
+Global filters apply to Business Overview, Sales Analytics, Product Analysis and Regional Analysis.
+
+Home, Recommendations, Prediction and Explainable AI use the complete historical dataset, with explanatory notices.
+
+**Task 7: User Experience Improvements**
+
+- Added reusable percentage formatting.
+- Improved KPI presentation.
+- Improved product ranking labels and help text.
+- Reviewed empty-state messages.
+- Corrected text encoding issues in Prediction and Recommendations.
+- Improved consistency across dashboard pages.
+
+### 3. Important Analytical Results
+
+| Analysis | Result |
+|---|---|
+| Unique Product IDs | 1,862 |
+| Highest-profit product | Canon imageCLASS 2200 Advanced Copier |
+| Lowest-profit product | Cubify CubeX 3D Printer Double Head Print |
+| Lowest-margin subcategory | Tables: -8.56% |
+| Highest discount-band loss rate | High: 100% |
+| Central region weakest category | Furniture: -1.75% |
+| Central region strongest category | Technology: 19.77% |
+| Negative-profit states average discount | 33.57% |
+| Positive-profit states average discount | 4.24% |
+| Monthly analytics records | 48 months |
+
+### 4. Automated Testing
+
+Expanded the test suite with:
+
+- `tests/test_metrics.py`
+- `tests/test_analytics.py`
+
+Extended dashboard tests to verify Home page rendering and navigation across the new analytics pages.
+
+**Final test execution:**
+
+```powershell
+python -m pytest -v -p no:unraisableexception
+```
+
+| Result | Count |
+|---|---:|
+| Tests collected | 62 |
+| Passed | 62 |
+| Failed | 0 |
+| Skipped | 0 |
+
+Execution time: 16.48 seconds.
+
+### 5. Syntax Validation
+
+Executed:
+
+```powershell
+python -m compileall -q app src tests
+```
+
+Result: Passed without syntax errors.
+
+Also searched the application for common text-encoding corruption patterns and corrected the remaining issues.
+
+### 6. Errors Encountered and Fixes
+
+1. **Python module import errors in pytest:** Corrected test import paths to match the application's local module import structure.
+2. **Streamlit AppTest radio selection errors:** Identified that additional page-specific radio widgets change widget ordering. Updated the test to locate the Navigation widget by its label.
+3. **Home page title assertion:** Removed an unsupported assumption about Streamlit AppTest exposing title elements and verified KPI rendering instead.
+4. **Text encoding corruption:** Corrected corrupted Unicode characters in Prediction and Recommendations modules and verified that no matching encoding patterns remained.
+
+### 7. Documentation and Screenshots
+
+- Prepared updated README documentation covering all eight dashboard pages.
+- Updated application architecture and repository structure.
+- Updated automated testing documentation to 62 passing tests.
+- Captured screenshots of all eight dashboard pages.
+- Identified two screenshots requiring recapture after encoding corrections: Recommendations and Prediction.
+- Prepared the updated development journal.
+
+### 8. What I Learned
+
+- How to organise a Streamlit application using modular architecture.
+- How to separate application services, UI components and page logic.
+- How to implement reusable filtering functions.
+- How to validate analytical functions using baseline values.
+- How to test Streamlit navigation using AppTest.
+- How widget ordering can affect automated UI tests.
+- How to identify and correct Unicode encoding corruption.
+- How to test an analytics application using unit and integration tests.
+
+### 9. Pending Tasks
+
+- Recapture the corrected Recommendations and Prediction screenshots.
+- Verify all eight screenshot files in `reports/figures/`.
+- Replace the repository README with the final updated version.
+- Run the complete test suite after final documentation and application changes.
+- Review Git changes.
+- Commit and push the completed Day 18 work to GitHub.
+
+### 10. Day 18 Status
+
+**Development and testing completed.** Final screenshot replacement, README integration and GitHub update remain pending.
+
+### 11. Interview Questions I Can Answer
+
+1. Why is modular architecture useful in a Streamlit application?
+2. How does a shared filtering function improve maintainability?
+3. What is the difference between unit testing and integration testing?
+4. How does Streamlit AppTest validate page rendering?
+5. Why should product-level aggregation use a unique Product ID?
+6. How can discount levels affect retail profitability?
+7. What is the difference between global and local SHAP explanations?
+8. Why should historical forecast residuals not automatically be treated as guaranteed prediction intervals?

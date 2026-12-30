@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import shap
+from pathlib import Path
 from sklearn.linear_model import LinearRegression
 from src.validate import rolling_origin_validate
 
@@ -12,6 +13,17 @@ from src.data import load_data
 from src.features import build_monthly_panel, add_features
 from src.forecast import load_artifacts, forecast_next_month
 from src.recommendations import build_forecast_metrics
+DATA_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "clean"
+    / "superstore_clean.csv"
+)
+
+pytestmark = pytest.mark.skipif(
+    not DATA_FILE.is_file(),
+    reason="Required Superstore dataset is not available"
+)
 
 
 @pytest.fixture(scope="module")
@@ -145,14 +157,13 @@ def test_shap_additivity_for_all_12_series(forecast_results):
             raw_prediction, abs=1e-6
         )
 
-def test_shared_forecast_matches_day14_rolling_prediction(
+
+def test_shared_forecast_matches_day14_full_year_rolling_prediction(
     forecast_results
 ):
     _, panel, _, _ = forecast_results
 
-    selected_month = pd.Timestamp("2017-12-01")
-
-    # Reproduce Day 14 notebook feature construction
+    # Reproduce Day 14 notebook feature construction.
     base_features = ["t", "prev_month_sales"]
     categorical_features = ["Region", "Category", "Month"]
 
@@ -184,73 +195,69 @@ def test_shared_forecast_matches_day14_rolling_prediction(
         subset=features
     ).reset_index(drop=True)
 
-    # Original Day 14 rolling-origin prediction
+    # Evaluate every month of 2017.
+    validation_months = pd.date_range(
+        start="2017-01-01",
+        end="2017-12-01",
+        freq="MS"
+    )
+
+    # Original Day 14 rolling-origin predictions.
     day14_predictions = rolling_origin_validate(
         panel=notebook_panel,
         features=features,
         make_model=LinearRegression,
-        months=[selected_month]
+        months=validation_months
     )
 
-    # Train using exactly the same historical observations
-    train = notebook_panel[
-        notebook_panel["MonthDate"] < selected_month
-    ]
-    # Compare Day 14 December feature rows with shared feature construction
-    valid = notebook_panel[
-        notebook_panel["MonthDate"] == selected_month
-    ].copy()
+    shared_results = []
 
-    shared_input = valid[
-        ["Region", "Category", "Month", "t", "prev_month_sales"]
-    ].copy()
+    for month in validation_months:
 
-    shared_X = make_feature_rows(shared_input, features)
-    day14_X = valid[features].reset_index(drop=True)
-
-    print("\nFeature matrix comparison:")
-    print("Day 14 shape:", day14_X.shape)
-    print("Shared shape:", shared_X.shape)
-    print(
-        "Maximum feature difference:",
-        np.abs(
-            day14_X.to_numpy(dtype=float)
-            - shared_X.to_numpy(dtype=float)
-        ).max()
-    )
-    print(
-        "Different feature columns:",
-        [
-            col for col in features
-            if not np.allclose(
-                day14_X[col].to_numpy(dtype=float),
-                shared_X[col].to_numpy(dtype=float)
-            )
+        # Train using observations strictly before this month.
+        train = notebook_panel[
+            notebook_panel["MonthDate"] < month
         ]
+
+        model = LinearRegression()
+        model.fit(train[features], train["Sales"])
+
+        # Use the shared serving forecast pipeline.
+        inference_panel = panel[
+            panel["MonthDate"] < month
+        ].copy()
+
+        shared_series, shared_total = forecast_next_month(
+            panel=inference_panel,
+            model=model,
+            features=features
+        )
+
+        assert pd.Timestamp(
+            shared_total["forecast_month"]
+        ) == month
+
+        month_results = shared_series[
+            ["Region", "Category", "forecast"]
+        ].copy()
+
+        month_results["MonthDate"] = month
+
+        shared_results.append(month_results)
+
+    shared_predictions = pd.concat(
+        shared_results,
+        ignore_index=True
     )
 
-    model = LinearRegression()
-    model.fit(train[features], train["Sales"])
-
-    # Shared forecasting pipeline using only pre-December data
-    inference_panel = panel[
-        panel["MonthDate"] < selected_month
-    ].copy()
-
-    shared_series, shared_total = forecast_next_month(
-        panel=inference_panel,
-        model=model,
-        features=features
-    )
-
-    # Compare predictions for every Region × Category
+    # Compare Day 14 and shared serving predictions.
     comparison = day14_predictions.merge(
-        shared_series,
-        on=["Region", "Category"],
-        suffixes=("_day14", "_shared")
+        shared_predictions,
+        on=["MonthDate", "Region", "Category"],
+        how="inner"
     )
 
-    assert len(comparison) == 12
+    assert len(comparison) == 144
 
     np.testing.assert_allclose(
         comparison["Predicted_Sales"].to_numpy(),
@@ -259,6 +266,16 @@ def test_shared_forecast_matches_day14_rolling_prediction(
         atol=1e-6
     )
 
-    assert pd.Timestamp(
-        shared_total["forecast_month"]
-    ) == selected_month
+    # Verify full-year rolling-origin MAE.
+    rolling_mae = np.mean(
+        np.abs(
+            comparison["Sales"].to_numpy()
+            - comparison["forecast"].to_numpy()
+        )
+    )
+
+    assert rolling_mae == pytest.approx(
+        2301.7568,
+        abs=0.02
+    )
+
