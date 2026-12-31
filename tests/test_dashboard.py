@@ -48,7 +48,12 @@ def test_every_page_renders_and_filters_work():
     assert not app.exception
     assert app.metric[0].value == f"{(load_data()['Year'] == 2017).sum():,}"
     app.multiselect(key="Region").set_value([]).run()
-    assert not app.exception and app.warning
+
+    assert not app.exception
+    assert any(
+        "No data matches the selected filters" in message.value
+        for message in app.info
+    )
 
 
 def test_prediction_page_renders_forecast():
@@ -156,3 +161,17 @@ def test_new_dashboard_pages_render():
         navigation.set_value(matching_option).run()
 
         assert not app.exception, f"{page} failed to render"
+
+def test_empty_filter_shows_info_without_exception():
+    app = AppTest.from_file(
+        APP,
+        default_timeout=60
+    ).run()
+
+    app.multiselect(key="Region").set_value([]).run()
+
+    assert not app.exception
+    assert any(
+        "No data matches the selected filters" in message.value
+        for message in app.info
+    )

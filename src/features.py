@@ -1,5 +1,6 @@
 
 import pandas as pd
+from src.time_index import calculate_time_index
 
 
 def build_monthly_panel(df):
@@ -80,10 +81,7 @@ def add_features(panel):
 
     panel["Month"] = panel["MonthDate"].dt.month
 
-    panel["t"] = (
-        (panel["MonthDate"].dt.year - 2014) * 12
-        + panel["MonthDate"].dt.month - 1
-    )
+    panel["t"] = calculate_time_index(panel["MonthDate"])
 
     panel["prev_month_sales"] = (
         panel.groupby(["Region", "Category"])["Sales"].shift(1)

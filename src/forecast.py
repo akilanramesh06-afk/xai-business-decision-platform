@@ -7,6 +7,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from src.time_index import calculate_time_index
+from src.errors import ModelError
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -24,25 +26,43 @@ def load_artifacts(model_dir=DEFAULT_MODEL_DIR):
     features_path = model_dir / "features.json"
 
     if not model_path.is_file():
-        raise FileNotFoundError(f"Model not found: {model_path}")
+        raise ModelError(
+            f"Model not found: {model_path}. "
+            "Run the model training script first."
+        )
 
     if not features_path.is_file():
-        raise FileNotFoundError(f"Feature file not found: {features_path}")
+        raise ModelError(
+            f"Feature file not found: {features_path}. "
+            "Regenerate the model artifacts."
+        )
 
-    model = joblib.load(model_path)
+    try:
+        model = joblib.load(model_path)
 
-    with features_path.open("r", encoding="utf-8") as file:
-        features = json.load(file)
+        with features_path.open("r", encoding="utf-8") as file:
+            features = json.load(file)
+
+    except Exception as exc:
+        raise ModelError(
+            f"Could not load model artifacts: {exc}"
+        ) from exc
 
     if not isinstance(features, list) or not features:
-        raise ValueError("features.json must contain a non-empty list.")
+        raise ModelError(
+            "features.json must contain a non-empty list."
+        )
 
     if len(features) != len(set(features)):
-        raise ValueError("Duplicate feature names found.")
+        raise ModelError(
+            "Duplicate feature names found in features.json."
+        )
 
     if hasattr(model, "n_features_in_"):
         if model.n_features_in_ != len(features):
-            raise ValueError("Model feature count does not match features.json.")
+            raise ModelError(
+                "Model feature count does not match features.json."
+            )
 
     return model, features
 
@@ -190,7 +210,7 @@ def forecast_next_month(
 
     if len(latest) != expected_series:
         raise ValueError(
-            f"Expected {expected_series} Region × Category series, "
+            f"Expected {expected_series} Region x Category series, "
             f"found {len(latest)}."
         )
 
@@ -199,10 +219,9 @@ def forecast_next_month(
     )
 
     rows["Month"] = int(forecast_month.month)
-    rows["t"] = (
-        (forecast_month.year - 2014) * 12
-        + forecast_month.month - 1
-    )
+    rows["t"] = calculate_time_index(
+    pd.Series([forecast_month])
+    ).iloc[0]
 
     if prev_sales_override is not None:
         if not isinstance(prev_sales_override, dict):

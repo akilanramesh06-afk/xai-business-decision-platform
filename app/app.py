@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -73,7 +73,17 @@ def main():
 
     df = get_data()
     page, filtered = sidebar(df)
-    updated = datetime.fromtimestamp(DATA_FILE.stat().st_mtime).strftime("%d %b %Y")
+
+    if filtered.empty:
+        st.info(
+            "No data matches the selected filters. "
+            "Please select at least one Year, Region, and Category."
+        )
+        return
+
+    updated = datetime.fromtimestamp(
+        DATA_FILE.stat().st_mtime
+    ).strftime("%d %b %Y")
 
     ui.header(
         page, PAGES[page][1],

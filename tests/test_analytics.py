@@ -20,18 +20,7 @@ from views.sales_analytics import (
     monthly_metrics,
     yearly_metrics,
 )
-DATA_FILE = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "clean"
-    / "superstore_clean.csv"
-)
-
-pytestmark = pytest.mark.skipif(
-    not DATA_FILE.is_file(),
-    reason="Required Superstore dataset is not available"
-)
-
+pytestmark = pytest.mark.requires_data
 
 
 @pytest.fixture(scope="module")

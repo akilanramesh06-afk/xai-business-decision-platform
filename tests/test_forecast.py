@@ -13,17 +13,17 @@ from src.data import load_data
 from src.features import build_monthly_panel, add_features
 from src.forecast import load_artifacts, forecast_next_month
 from src.recommendations import build_forecast_metrics
-DATA_FILE = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "clean"
-    / "superstore_clean.csv"
-)
+pytestmark = pytest.mark.requires_data
+from sklearn.linear_model import LinearRegression
 
-pytestmark = pytest.mark.skipif(
-    not DATA_FILE.is_file(),
-    reason="Required Superstore dataset is not available"
+from src.data import load_data
+from src.features import (
+    build_monthly_panel,
+    add_features,
+    time_split,
+    build_training_matrix,
 )
+from src.evaluate import evaluate
 
 
 @pytest.fixture(scope="module")
@@ -279,3 +279,47 @@ def test_shared_forecast_matches_day14_full_year_rolling_prediction(
         abs=0.02
     )
 
+def test_historical_backtest_2017():
+    # Build historical monthly data.
+    df = load_data()
+    panel = build_monthly_panel(df)
+    panel = add_features(panel)
+
+    # Train only on data before January 2017.
+    train, test = time_split(panel, "2017-01-01")
+
+    assert train["MonthDate"].max() < test["MonthDate"].min()
+
+    # Build training and testing matrices.
+    X_train, y_train = build_training_matrix(train)
+    X_test, y_test = build_training_matrix(test)
+
+    # Ensure both matrices have identical feature columns.
+    X_test = X_test.reindex(
+        columns=X_train.columns,
+        fill_value=0
+    )
+
+    # Fit a fresh model using training data only.
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+
+    # Predict the unseen historical period.
+    predictions = model.predict(X_test)
+
+    # Evaluate model performance.
+    metrics = evaluate(y_test, predictions)
+    print("\n2017 Historical Backtest Metrics:")
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
+
+    assert len(test) == 144
+    assert len(predictions) == len(y_test)
+    assert all(
+        np.isfinite(value)
+        for value in metrics.values()
+        if not np.isnan(value)
+    )
+    assert metrics["MAE"] >= 0
+    assert metrics["RMSE"] >= metrics["MAE"]
+    assert metrics["WAPE"] >= 0
