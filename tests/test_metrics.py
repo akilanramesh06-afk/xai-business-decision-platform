@@ -1,5 +1,18 @@
 
 import pytest
+from pathlib import Path
+
+DATA_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "clean"
+    / "superstore_clean.csv"
+)
+
+pytestmark = pytest.mark.skipif(
+    not DATA_FILE.is_file(),
+    reason="Required Superstore dataset is not available"
+)
 
 from src.data import load_data
 from src.metrics import (

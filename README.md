@@ -57,7 +57,8 @@ Important Features
 - Quantity
 - Discount
 - Profit
-Derived Features
+### Derived Features
+
 - Year
 - Month
 - Month Name
@@ -66,6 +67,19 @@ Derived Features
 - Shipping Days
 - Is Loss
 - Is Extreme Value
+
+### Product Count: Different Counting Methods
+
+The project uses two valid product-counting methods:
+
+- **1,862 unique Product IDs:** Used in the Streamlit application. Products are grouped by `Product ID`, treating each ID as one product.
+- **1,894 unique Product ID–Product Name combinations:** Used in SQL and Power BI analysis. Products are counted using the combination of `Product ID` and `Product Name`.
+
+The difference occurs because some Product IDs are associated with multiple product names in the source dataset. These counts represent different grouping definitions rather than a data inconsistency.
+
+When comparing product counts across Python, SQL, and Power BI, the grouping method should always be considered.
+
+## 5. Project Architecture
 5. Project Architecture
 The project follows a staged data analytics and machine learning architecture.
 
@@ -115,6 +129,8 @@ The project follows a staged data analytics and machine learning architecture.
                                                             |
                                                             v
                                                   Rule-Based Recommendations
+
+For a detailed explanation of the end-to-end data pipeline, see [Data Flow Documentation](reports/data_flow.md).
 
 ## 6. Data Preprocessing and Validation
 

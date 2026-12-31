@@ -4,7 +4,7 @@ import streamlit as st
 
 import ui
 import charts
-
+from src.insights import build_insights
 from src.metrics import (
     summary_kpis,
     category_metrics,
@@ -130,8 +130,7 @@ def home(data):
     # Computed business insights
     st.subheader("Key business insights")
 
-    insights = _build_insights(data)
-
+    insights = build_insights(data)
     for message, destination in insights:
         st.markdown(f"- **{message}**  \n  Explore: *{destination}*")
 

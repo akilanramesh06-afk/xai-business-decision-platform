@@ -1,9 +1,9 @@
 import sys
 from pathlib import Path
-
+import pytest
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
 sys.path.insert(0, str(APP_DIR))
-import pytest
+
 
 from src.data import load_data
 from src.discount_bands import add_discount_band
@@ -20,6 +20,18 @@ from views.sales_analytics import (
     monthly_metrics,
     yearly_metrics,
 )
+DATA_FILE = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "clean"
+    / "superstore_clean.csv"
+)
+
+pytestmark = pytest.mark.skipif(
+    not DATA_FILE.is_file(),
+    reason="Required Superstore dataset is not available"
+)
+
 
 
 @pytest.fixture(scope="module")
