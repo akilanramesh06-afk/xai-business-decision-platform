@@ -1,53 +1,74 @@
-XAI Business Decision Platform
-An Explainable AI-powered business decision support platform that analyses retail sales data, identifies profitability drivers, forecasts sales, and provides actionable business recommendations.
-1. Project Overview
-Retail businesses generate large volumes of sales data, but transaction records alone do not explain why profitability changes or where managers should investigate.
+# XAI Business Decision Platform
 
-This project develops an Explainable AI Business Decision Support Platform for retail business managers.
+An Explainable AI-powered business decision-support platform that analyses retail sales data, identifies profitability drivers, forecasts monthly sales, and generates evidence-based business recommendations.
 
-The platform integrates:
-- Python-based data cleaning and analytics.
-- MySQL relational database design and SQL business analysis.
-- Machine learning for monthly sales forecasting.
-- Power BI dashboards for business intelligence.
-- SHAP-based explainability.
-- A Streamlit business decision-support application.
-- Rule-based recommendations supported by business metrics.
-The objective is to move beyond reporting what happened and help managers understand model predictions, identify potential business problems, and investigate possible actions.
-2. Project Objectives
-1. Clean, preprocess, and validate retail sales data.
+The project combines Python analytics, MySQL database design, machine learning, SHAP explainability, Power BI dashboards, and an interactive Streamlit application.
+
+---
+
+## 1. Project Overview
+
+Retail businesses generate large volumes of transaction data, but sales figures alone do not explain changes in profitability or identify where managers should investigate.
+
+This project develops an Explainable AI Business Decision Support Platform to help analyse retail performance, investigate profitability issues, understand machine learning predictions, and explore potential business actions.
+
+### Key capabilities
+
+- Data cleaning and validation using Python.
+- Relational database design and SQL business analysis using MySQL.
+- Exploratory data analysis and business metrics.
+- Monthly sales forecasting using machine learning.
+- SHAP-based model explainability.
+- Interactive Power BI dashboards.
+- Eight-page Streamlit decision-support application.
+- Rule-based business recommendations supported by measurable conditions.
+- Automated testing and data validation.
+
+## 2. Project Objectives
+
+1. Clean, preprocess, and validate retail transaction data.
 2. Design a structured relational database using MySQL.
 3. Perform exploratory data analysis and SQL business analysis.
 4. Identify factors associated with low profitability.
-5. Develop and evaluate machine learning models for sales forecasting.
+5. Develop and evaluate monthly sales forecasting models.
 6. Apply explainability techniques to interpret model predictions.
 7. Build interactive business intelligence and decision-support interfaces.
 8. Generate rule-based recommendations using measurable business conditions.
-3. Technology Stack
-Area	Technologies
-Programming	Python
-Data Analysis	Pandas, NumPy
-Data Visualisation	Matplotlib, Seaborn, Plotly
-Database	MySQL
-Database Connectivity	SQLAlchemy, PyMySQL
-Machine Learning	Scikit-learn
-Explainable AI	SHAP
-Business Intelligence	Power BI
-Application Interface	Streamlit
-Testing	Pytest
-Development	VS Code, Jupyter Notebook
-Version Control	Git, GitHub
-4. Dataset
-Dataset: Sample Superstore
 
-The project uses historical retail transaction-level sales data.
-Attribute	Value
-Original records	9,994
-Original columns	21
-Cleaned columns	29
-Date range	January 2014 – December 2017
-Missing values	0
-Important Features
+## 3. Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Programming | Python 3.14.5 |
+| Data Analysis | Pandas 3.1.2, NumPy 2.5.5 |
+| Visualisation | Matplotlib, Seaborn, Plotly 6.3.1 |
+| Database | MySQL |
+| Database Connectivity | SQLAlchemy 2.1.10, PyMySQL 1.2.4 |
+| Machine Learning | Scikit-learn 1.10.0 |
+| Explainable AI | SHAP 0.54.1 |
+| Application | Streamlit 1.68.0 |
+| Testing | Pytest 9.2.0 |
+| Development | VS Code, Jupyter Notebook |
+| Version Control | Git, GitHub |
+| Business Intelligence | Microsoft Power BI |
+
+Exact dependency versions are maintained in `requirements.txt`.
+
+## 4. Dataset
+
+The project uses the Sample Superstore retail transaction dataset.
+
+| Attribute | Value |
+|---|---:|
+| Original records | 9,994 |
+| Original columns | 21 |
+| Cleaned columns | 29 |
+| Historical period | 2014–2017 |
+| Date range | 2014-01-03 to 2017-12-30 |
+| Missing values | 0 |
+
+### Important features
+
 - Order Date and Ship Date
 - Customer ID and Customer Name
 - Segment
@@ -57,7 +78,8 @@ Important Features
 - Quantity
 - Discount
 - Profit
-### Derived Features
+
+### Derived features
 
 - Year
 - Month
@@ -68,75 +90,83 @@ Important Features
 - Is Loss
 - Is Extreme Value
 
-### Product Count: Different Counting Methods
+### Product counting definitions
 
-The project uses two valid product-counting methods:
+Two product-counting methods are used:
 
-- **1,862 unique Product IDs:** Used in the Streamlit application. Products are grouped by `Product ID`, treating each ID as one product.
-- **1,894 unique Product ID–Product Name combinations:** Used in SQL and Power BI analysis. Products are counted using the combination of `Product ID` and `Product Name`.
+- **1,862 unique Product IDs:** Used in the Streamlit application.
+- **1,894 unique Product ID–Product Name combinations:** Used in SQL and Power BI analysis.
 
-The difference occurs because some Product IDs are associated with multiple product names in the source dataset. These counts represent different grouping definitions rather than a data inconsistency.
+The difference is caused by Product IDs associated with multiple product names in the source dataset. These counts represent different grouping definitions.
 
-When comparing product counts across Python, SQL, and Power BI, the grouping method should always be considered.
+### Dataset attribution
+
+The dataset was downloaded from Kaggle:
+
+- Dataset: [Superstore Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
+- Contributor: Vivek Chowdhury (`vivek468`)
+- Original source acknowledged in the dataset description: Tableau.
+- Dataset file: `Sample - Superstore.csv`
+
+The raw and cleaned datasets are not included in this repository. Users should obtain the dataset from its source and comply with its applicable terms. The project's source-code licence does not automatically apply to the dataset.
 
 ## 5. Project Architecture
-5. Project Architecture
+
 The project follows a staged data analytics and machine learning architecture.
 
-                 Raw Superstore Dataset
-                          |
-                          v
-                 Data Cleaning (Pandas)
-                          |
-                          v
+```text
+              Raw Superstore Dataset
+                        |
+                        v
+              Data Cleaning (Pandas)
+                        |
+                        v
                  Data Validation
-                          |
-                          v
-                 Cleaned Superstore Dataset
-                          |
-              +-----------+-----------+
-              |                       |
-              v                       v
-       MySQL Database          Python Analytics
-              |                       |
-              v              +--------+--------+
-       SQL Business          |                 |
-        Analysis             v                 v
-                       Exploratory       Feature Engineering
-                        Analysis               |
-                                                v
-                                       Monthly Forecasting
-                                                |
-                                                v
-                                       SHAP Explainability
-                                                |
-                                                v
-                                      Business Decision
-                                           Support
-                                                |
-                                    +-----------+-----------+
-                                    |                       |
-                                    v                       v
-                              Power BI                Streamlit
-                              Dashboard               Application
-                                                            |
-                                               +------------+------------+
-                                               |                         |
-                                               v                         v
-                                         Business KPIs              Forecasts
-                                               |                         |
-                                               +------------+------------+
-                                                            |
-                                                            v
-                                                  Rule-Based Recommendations
+                        |
+                        v
+             Cleaned Superstore Data
+                        |
+            +-----------+-----------+
+            |                       |
+            v                       v
+       MySQL Database        Python Analytics
+            |                       |
+            v              +--------+--------+
+      SQL Business          |                 |
+       Analysis             v                 v
+                     Exploratory       Feature Engineering
+                      Analysis               |
+                                             v
+                                    Monthly Forecasting
+                                             |
+                                             v
+                                     SHAP Explainability
+                                             |
+                                             v
+                                   Business Decision Support
+                                      /             \
+                                     v               v
+                                Power BI         Streamlit
+                                Dashboard       Application
+                                                    |
+                                      +-------------+-------------+
+                                      |                           |
+                                      v                           v
+                                Business KPIs                 Forecasts
+                                      |                           |
+                                      +-------------+-------------+
+                                                    |
+                                                    v
+                                         Rule-Based Recommendations
+```
 
-For a detailed explanation of the end-to-end data pipeline, see [Data Flow Documentation](reports/data_flow.md).
+See [Data Flow Documentation](reports/data_flow.md) for the detailed implementation and module responsibilities.
 
-## 6. Data Preprocessing and Validation
+## 6. Data Cleaning and Validation
 
 The original dataset was processed using Pandas.
 
-### Cleaning Operations
+### Cleaning operations
 
 - Loaded the original CSV dataset.
 - Inspected data types and missing values.
@@ -147,7 +177,7 @@ The original dataset was processed using Pandas.
 - Identified extreme values for further analysis.
 - Validated important business rules.
 
-### Validation Results
+### Validation results
 
 | Validation Rule | Violations |
 |---|---:|
@@ -160,7 +190,7 @@ The original dataset was processed using Pandas.
 
 **Result:** 9,994 records retained with zero violations across the implemented validation rules.
 
-### Key Dataset Metrics
+### Key dataset metrics
 
 | Metric | Value |
 |---|---:|
@@ -172,11 +202,9 @@ The original dataset was processed using Pandas.
 
 ## 7. MySQL Database Design
 
-The original dataset was imported into the `superstore_db` database.
+The project includes a MySQL database design using the `superstore_db` database.
 
-The original transaction table is named `sales`.
-
-The database was normalised into four relational tables:
+The original transaction table is named `sales`. The database was also designed around four normalised relational tables:
 
 | Table | Description |
 |---|---|
@@ -185,7 +213,7 @@ The database was normalised into four relational tables:
 | orders | Order dates, shipping information, and customer references |
 | order_items | Transaction-level sales, quantity, discount, and profit |
 
-### Database Relationships
+### Database relationships
 
 - One customer can have multiple orders.
 - One order can contain multiple order items.
@@ -193,27 +221,23 @@ The database was normalised into four relational tables:
 
 Foreign key constraints maintain referential integrity.
 
-### Normalisation Validation
+### Normalisation validation
 
-| Metric | Original | Normalised |
-|---|---:|---:|
-| Transaction Records | 9,994 | 9,994 |
-| Total Sales | $2,297,200.86 | $2,297,200.86 |
-| Total Profit | $286,397.02 | $286,397.02 |
+The documented normalisation checks preserved:
 
-Additional validation:
-
-- Missing product references: 0
-- Missing order references: 0
-- Joined transaction records: 9,994
+- 9,994 transaction records.
+- Total sales of $2,297,200.86.
+- Total profit of $286,397.02.
+- Zero missing product references.
+- Zero missing order references.
 
 A surrogate product key was used to preserve distinct Product ID and Product Name combinations.
 
-**Result:** Normalisation preserved transaction records and financial totals without join fan-out.
+**Verification note:** The SQL scripts and database design are included in the repository. Live MySQL execution and end-to-end reconciliation remain pending independent verification.
 
 ## 8. SQL Business Analysis
 
-Eight analytical SQL queries were developed using the normalised database.
+Eight analytical SQL queries were developed.
 
 | Query | Business Analysis |
 |---|---|
@@ -226,7 +250,7 @@ Eight analytical SQL queries were developed using the normalised database.
 | 7 | Sub-category profitability classification |
 | 8 | Monthly cumulative sales using a running total |
 
-### SQL Concepts Applied
+### SQL concepts applied
 
 - INNER JOIN
 - Common Table Expressions (CTEs)
@@ -239,31 +263,33 @@ Eight analytical SQL queries were developed using the normalised database.
 - CASE statements
 - Running totals
 
+SQL scripts are available in the `sql/` directory.
+
 ## 9. Exploratory Data Analysis and Business Insights
 
-### Regional Performance
+### Regional performance
 
 - West generated the highest regional sales at $725,457.82.
 - Central had the lowest regional profit margin at 7.92%.
 - West had a profit margin of 14.94%.
 
-### Customer Segment Performance
+### Customer segment performance
 
 - Consumer customers generated the highest total sales.
 - Home Office customers had the highest profit margin at 14.03%.
 
-### Product Performance
+### Product performance
 
 - Canon imageCLASS 2200 was the highest-selling product by revenue in the top-products analysis.
 - Tables, Bookcases, and Supplies were loss-making sub-categories.
 - Furniture had a substantially lower profit margin than Technology and Office Supplies.
 - High sales do not necessarily indicate high profitability.
 
-### Discount Analysis
+### Discount analysis
 
-Higher discount levels were associated with substantially higher loss rates in the dataset.
+Higher discount levels were associated with substantially higher loss rates in the analysed dataset.
 
-### Monthly Sales Performance
+### Monthly sales performance
 
 - The dataset contains 48 months of sales history.
 - November 2017 recorded the highest monthly sales at approximately $118,447.82.
@@ -273,31 +299,20 @@ These findings describe the analysed dataset and should not be treated as univer
 
 ## 10. Power BI Business Intelligence Dashboard
 
-An interactive Power BI dashboard was developed using the normalised MySQL database.
+An interactive Power BI dashboard was developed for business intelligence and retail performance analysis.
 
-### Data Model
+### Data model
 
-The Power BI data model contains five primary tables and one dedicated measures table:
+The documented model contains five primary tables and one dedicated measures table:
 
-- `fact_order_items`: Stores sales transaction details, including sales, profit, quantity, discount, and product references.
-- `dim_orders`: Stores order-level information, including order dates, shipping details, customer references, and geographical attributes.
-- `dim_customers`: Stores customer information, including customer name and segment.
-- `dim_products`: Stores product information, including product name, category, and sub-category.
-- `Calendar`: Provides date attributes for time-based analysis.
-- `_Measures`: Dedicated table for organising DAX measures.
+- `fact_order_items`
+- `dim_orders`
+- `dim_customers`
+- `dim_products`
+- `Calendar`
+- `_Measures`
 
-### Table Relationships
-
-The model uses one-to-many relationships:
-
-- `dim_customers` → `dim_orders`
-- `dim_orders` → `fact_order_items`
-- `dim_products` → `fact_order_items`
-- `Calendar` → `dim_orders`
-
-This structure connects customer and calendar information through the order dimension, while product and order information support transaction-level analysis.
-
-### Dashboard Pages
+### Dashboard pages
 
 | Page | Purpose |
 |---|---|
@@ -309,7 +324,7 @@ This structure connects customer and calendar information through the order dime
 | Sales Tooltip | Additional contextual information |
 | Data Validation | Reconciliation and data quality checks |
 
-### Key Dashboard Metrics
+### Key dashboard metrics
 
 | KPI | Value |
 |---|---:|
@@ -322,38 +337,56 @@ This structure connects customer and calendar information through the order dime
 | Loss Rate | 18.72% |
 | Average Order Value | $458.61 |
 
-The dashboard metrics were reconciled against the original dataset and normalised database.
+### Dashboard screenshots
+
+**Executive Summary**
+
+![Power BI Executive Summary](reports/figures/dashboard_executive_summary.png)
+
+**Sales Performance**
+
+![Power BI Sales Performance](reports/figures/dashboard_sales_performance.png)
+
+**Product Analysis**
+
+![Power BI Product Analysis](reports/figures/dashboard_product_analysis.png)
+
+**Regional Analysis**
+
+![Power BI Regional Analysis](reports/figures/dashboard_regional_analysis.png)
+
+The Power BI file is available at `powerbi/Superstore_Business_Model.pbix`.
+
+**Verification note:** The dashboard assets and documented metrics are included in the project. A fresh live Power BI refresh and independent cross-tool reconciliation remain pending.
 
 ## 11. Machine Learning: Monthly Sales Forecasting
 
-A monthly sales forecasting workflow was developed to predict sales across 12 Region-Category combinations using historical Superstore transaction data.
+A monthly sales forecasting workflow was developed to predict sales across 12 Region–Category combinations using historical Superstore transaction data.
 
-### Dataset Preparation
+### Dataset preparation
 
-The original transaction data was aggregated into a monthly Region-Category panel.
+The original transaction data was aggregated into a monthly Region–Category panel.
 
 | Attribute | Value |
 |---|---:|
 | Monthly observations | 576 |
-| Region-Category combinations | 12 |
+| Region–Category combinations | 12 |
 | Historical period | 2014–2017 |
 | Training observations | 420 |
 | 2017 test observations | 144 |
 
 Feature engineering included:
 
-- Month and time index (`t`)
-- Previous-month sales (`prev_month_sales`)
-- One-hot encoded Region
-- One-hot encoded Category
-- One-hot encoded Month
-- Seasonal naive forecasting baseline
+- Month and time index.
+- Previous-month sales.
+- One-hot encoded Region.
+- One-hot encoded Category.
+- One-hot encoded Month.
+- Seasonal naive forecasting baseline.
 
 Rows without previous-month sales were excluded from model training.
 
-### Models Compared
-
-Five forecasting approaches were evaluated:
+### Models compared
 
 1. Naive Forecast
 2. Seasonal Naive Forecast
@@ -361,9 +394,9 @@ Five forecasting approaches were evaluated:
 4. Linear Regression Version 1
 5. Linear Regression Version 2
 
-Version 2 uses Ordinary Least Squares (OLS) regression with 18 engineered features, including categorical encodings and historical sales information.
+Version 2 uses Ordinary Least Squares regression with 18 engineered features, including categorical encodings and historical sales information.
 
-### Initial 2017 Test Results
+### Fixed-window 2017 evaluation
 
 | Model | Series-Level MAE | Total-Level MAE |
 |---|---:|---:|
@@ -373,11 +406,11 @@ Version 2 uses Ordinary Least Squares (OLS) regression with 18 engineered featur
 | Version 1 | $2,377.91 | $12,008.06 |
 | Version 2 | $2,278.45 | $10,662.41 |
 
-Version 2 achieved the lowest test MAE among the five evaluated models on the 2017 test period, demonstrating improved forecasting accuracy at both series and aggregate levels.
+Version 2 achieved the lowest test MAE among these five evaluated models on the 2017 test period.
 
 ## 12. Model Improvement and Evaluation
 
-A systematic comparison of six candidate approaches was performed to improve monthly sales forecasting accuracy.
+A systematic comparison of six candidate approaches was performed.
 
 | Model | Description |
 |---|---|
@@ -388,29 +421,43 @@ A systematic comparison of six candidate approaches was performed to improve mon
 | M4 | Log-target Linear Regression |
 | M5 | Random Forest Regressor |
 
-Models were evaluated using monthly rolling-origin validation. Each validation fold used only historical observations available before the forecast month, preventing future data leakage.
+Models were evaluated using historical monthly rolling-origin validation. Each validation fold used only observations available before the forecast month.
 
-A minimum of 24 training observations per Region-Category series was required.
+A minimum of 24 training observations per Region–Category series was required.
 
-### Model Selection
+No alternative satisfied the predefined improvement criteria over the baseline. Version 2 was retained as the provisional final regression candidate.
 
-Version 2 Linear Regression was retained as the final model.
+### Evaluation protocol comparison
 
-Ridge Regression with alpha = 1 showed a small improvement over the baseline but did not satisfy the predefined 3% improvement requirement.
+Two evaluation protocols are reported separately.
 
-### Final Model Evaluation
+**Fixed training window**
 
-The following results were obtained using monthly rolling-origin validation across the 2017 evaluation period.
+Training on 2014–2016 and evaluating the 2017 test period:
 
 | Metric | Series-Level | Total-Level |
 |---|---:|---:|
-| MAE | 2,301.76 | 10,840.91 |
-| RMSE | 3,488.97 | 13,838.20 |
-| R² | 0.2971 | 0.7117 |
+| MAE | $2,278.45 | $10,662.41 |
+| RMSE | $3,505.72 | $14,185.87 |
+| WAPE | 44.75% | 17.45% |
+| R² | 0.29 | 0.70 |
+| Bias | -10.52% | -10.52% |
+
+**Monthly rolling refit**
+
+Retraining monthly using observations available before each forecast month:
+
+| Metric | Series-Level | Total-Level |
+|---|---:|---:|
+| MAE | $2,301.76 | $10,840.91 |
+| RMSE | $3,488.97 | $13,838.20 |
 | WAPE | 45.21% | 17.74% |
+| R² | 0.2971 | 0.7117 |
 | Bias | -8.28% | -8.28% |
 
-**Annual sales comparison**
+The two WAPE values represent different evaluation protocols, not contradictory results.
+
+### Annual sales comparison: monthly rolling refit
 
 | Metric | Value |
 |---|---:|
@@ -419,30 +466,34 @@ The following results were obtained using monthly rolling-origin validation acro
 | Prediction error | -$60,680.20 |
 | Percentage error | -8.28% |
 
-The results indicate stronger forecasting performance at the aggregate sales level than at the individual Region-Category level.
+### Model limitations
 
-### Model Limitations
-
-- Individual Region-Category forecasts have higher percentage errors than aggregate forecasts.
-- The model showed an overall underprediction bias of approximately 8.28% during the 2017 evaluation.
+- Individual Region–Category forecasts have higher percentage errors than aggregate forecasts.
+- The model showed an overall underprediction bias during the 2017 evaluation.
 - Linear Regression may not capture complex nonlinear relationships or sudden changes in sales patterns.
 - Forecasts depend on the historical features available to the model.
 - Historical validation performance does not guarantee future forecasting accuracy.
+- Model selection remains provisional given the limited historical period and validation results.
+
+Detailed results are available in:
+
+- `reports/model_evaluation.md`
+- `reports/model_improvement.md`
+
 ## 13. Explainable AI Using SHAP
 
 The project integrates SHAP (SHapley Additive exPlanations) to explain how the selected Linear Regression model generates monthly sales forecasts.
 
-### Key Features
+### Key capabilities
 
-- SHAP-based global feature importance.
+- Global SHAP feature importance.
 - Grouped feature contributions across Month, Region, Category, Time Trend, and Previous Month Sales.
 - Local explanations for individual predictions.
 - SHAP dependence plots.
-- Reusable explanation functions in a dedicated Python module.
-- Cached SHAP explainer and background data to improve application performance.
-- Interactive explainability analysis through the Streamlit application.
+- Cached SHAP explainer and background data.
+- Interactive explainability analysis through Streamlit.
 
-### Explainability Results
+### Explainability results
 
 Global SHAP analysis identified:
 
@@ -450,52 +501,56 @@ Global SHAP analysis identified:
 2. Region as the second most influential feature group.
 3. Time Trend, Previous Month Sales, and Category as additional contributors.
 
-SHAP additivity was verified, with a maximum prediction difference of approximately `3.64e-12`, indicating that the SHAP contributions reconstruct the model predictions with negligible numerical error.
+SHAP additivity was verified, with a maximum prediction difference of approximately `3.64e-12`.
+
+### Selected visualisations
+
+![SHAP Global Importance](reports/figures/day15_shap_global_importance.png)
+
+![SHAP Beeswarm](reports/figures/day15_shap_beeswarm.png)
+
+![Grouped SHAP Importance](reports/figures/global_shap_grouped_importance.png)
 
 ### Implementation
 
 - `src/explainability.py`: reusable SHAP explanation and importance functions.
 - `src/explain.py`: additional explainability implementation.
 - `tests/test_explain.py`: explainability tests.
-- `reports/explainability.md`: detailed explainability report.
+- `reports/explainability.md`: detailed report.
 - `reports/figures/`: generated SHAP visualisations.
 - `notebooks/day15_explainability.ipynb`: explainability experiments.
-- `app/app.py`: integration of SHAP explanations into the Streamlit application.
 
-### Limitations
+SHAP explanations describe model behaviour, not causal relationships.
 
-- SHAP explanations describe model behaviour, not causal relationships.
-- Correlated features can affect how contributions are distributed.
-- Forecast explanations are limited by the features available to the model.
+## 14. Streamlit Business Decision-Support Application
 
-## 14. Business Decision-Support Application
+The project includes an interactive Streamlit application designed to help business managers explore retail performance, analyse profitability, review forecasts, understand model predictions, and evaluate rule-based recommendations.
 
-The project includes an interactive Streamlit application designed to help business managers explore retail performance, analyse profitability, review sales forecasts, understand model predictions, and evaluate rule-based recommendations.
-
-### Application Pages
-
-The application contains eight integrated pages:
+### Application pages
 
 | Page | Features |
 |---|---|
-| Home | Executive summary, business KPIs, dynamically generated insights, dataset scope, methodology, limitations, and navigation guide |
-| Business Overview | Sales, profit, profit margin, loss rate, monthly trends, category and regional performance, and filtered dataset inspection |
-| Sales Analytics | Monthly sales and profit trends, month-year heatmap, annual performance, year-over-year growth, segment and shipping-mode analysis, and filtered monthly CSV export |
-| Product Analysis | Subcategory profitability, top and bottom products by profit, discount-band loss rates, subcategory-discount heatmap, product search, and product-level comparisons |
-| Regional Analysis | Region-category profitability heatmap, state-level margins, discount comparisons between profitable and loss-making states, and regional findings |
-| Recommendations | Rule-based business recommendations, severity classification, supporting evidence, and suggested management actions |
-| Prediction | Monthly sales forecasting, region and category selection, historical forecast error analysis, and what-if exploration |
-| Explainable AI | Global feature importance, local SHAP explanations, grouped feature contributions, and model interpretation |
+| Home | Executive summary, business KPIs, insights, dataset scope, and methodology |
+| Business Overview | Sales, profit, margin, loss rate, monthly trends, and regional performance |
+| Sales Analytics | Monthly and annual trends, growth, segment and shipping-mode analysis |
+| Product Analysis | Product profitability, discount analysis, and product comparisons |
+| Regional Analysis | Region-category profitability, state margins, and discount comparisons |
+| Recommendations | Rule-based recommendations, severity, evidence, and suggested actions |
+| Prediction | Monthly forecasts, region/category selection, and what-if exploration |
+| Explainable AI | Global feature importance, local SHAP explanations, and grouped contributions |
 
-### Global Dashboard Filters
+### Global filters
 
-The application provides shared sidebar filters for Year, Region, and Category.
+Shared sidebar filters for Year, Region, and Category are available on:
 
-These filters apply to Business Overview, Sales Analytics, Product Analysis, and Regional Analysis.
+- Business Overview
+- Sales Analytics
+- Product Analysis
+- Regional Analysis
 
-Home, Recommendations, Prediction, and Explainable AI use the complete historical dataset where appropriate. These pages display notices explaining their filter behaviour. Prediction and Explainable AI also provide their own selectors for exploring regional and category-level results.
+Other pages use the complete historical dataset where appropriate and provide their own selectors when required.
 
-### Business Rules
+### Business rules
 
 | Rule | Description |
 |---|---|
@@ -507,11 +562,12 @@ Home, Recommendations, Prediction, and Explainable AI use the complete historica
 
 The current dataset produces 12 recommendations across R1–R4. R5 is not triggered by the current forecast.
 
-### Forecasting and Explainability
+### Forecasting and explainability
 
 The application uses the shared Version 2 OLS forecasting model implemented in `src/forecast.py`.
 
 The Prediction page provides:
+
 - Overall January 2018 sales forecast.
 - Region- and category-specific forecasts.
 - What-if exploration.
@@ -519,142 +575,134 @@ The Prediction page provides:
 - Forecast validation information.
 
 The Explainable AI page provides:
+
 - Global SHAP feature importance.
 - Grouped feature contributions.
 - Local explanations for selected forecasts.
-- Interpretation of the factors influencing predictions.
+- Interpretation of factors influencing predictions.
 
-SHAP explanations describe model behaviour, not causal relationships. Historical residual ranges are empirical estimates, not guaranteed prediction intervals.
+Historical residual ranges are empirical estimates, not guaranteed prediction intervals.
 
-### Application Screenshots
+### Application screenshots
 
-Screenshots are stored in `reports/figures/`.
+**Home**
 
-#### Home
-![Home dashboard](reports/figures/app_home.png)
+![Streamlit Home](reports/figures/app_home.png)
 
-#### Business Overview
-![Business Overview dashboard](reports/figures/app_business_overview.png)
+**Business Overview**
 
-#### Sales Analytics
-![Sales Analytics dashboard](reports/figures/app_sales_analytics.png)
+![Streamlit Business Overview](reports/figures/app_business_overview.png)
 
-#### Product Analysis
-![Product Analysis dashboard](reports/figures/app_product_analysis.png)
+**Sales Analytics**
 
-#### Regional Analysis
-![Regional Analysis dashboard](reports/figures/app_regional_analysis.png)
+![Streamlit Sales Analytics](reports/figures/app_sales_analytics.png)
 
-#### Recommendations
-![Recommendations dashboard](reports/figures/app_recommendations.png)
+**Product Analysis**
 
-#### Prediction
-![Prediction dashboard](reports/figures/app_prediction.png)
+![Streamlit Product Analysis](reports/figures/app_product_analysis.png)
 
-#### Explainable AI
-![Explainable AI dashboard](reports/figures/app_explainable_ai.png)
+**Regional Analysis**
 
-### Application Architecture
+![Streamlit Regional Analysis](reports/figures/app_regional_analysis.png)
 
-The Streamlit application follows a modular architecture that separates navigation, reusable services, page implementations, and visualisation components.
+**Recommendations**
+
+![Streamlit Recommendations](reports/figures/app_recommendations.png)
+
+**Prediction**
+
+![Streamlit Prediction](reports/figures/app_prediction.png)
+
+**Explainable AI**
+
+![Streamlit Explainable AI](reports/figures/app_explainable_ai.png)
+
+### Application architecture
 
 | File | Responsibility |
 |---|---|
-| `app/app.py` | Main application entry point, navigation, and page integration |
-| `app/services.py` | Data loading, caching, recommendation generation, SHAP services, and global filtering |
+| `app/app.py` | Application entry point and navigation |
+| `app/services.py` | Data loading, caching, recommendations, SHAP services, and filtering |
 | `app/ui.py` | Reusable interface components and KPI formatting |
-| `app/charts.py` | Reusable dashboard chart components |
+| `app/charts.py` | Reusable dashboard charts |
 | `app/views/home.py` | Executive summary and business insights |
-| `app/views/overview.py` | Business Overview page |
+| `app/views/overview.py` | Business Overview |
 | `app/views/sales_analytics.py` | Monthly and annual sales analysis |
 | `app/views/product_analysis.py` | Product profitability and discount analysis |
 | `app/views/regional_analysis.py` | Regional and state-level analysis |
-| `app/views/recommendations.py` | Rule-based recommendation interface |
-| `app/views/prediction.py` | Sales forecasting interface |
+| `app/views/recommendations.py` | Recommendation interface |
+| `app/views/prediction.py` | Forecasting interface |
 | `app/views/explainability.py` | SHAP explainability interface |
-
-The modular structure improves maintainability, testability, and separation of responsibilities.
 
 ## 15. Testing and Verification
 
-The project uses Pytest for automated testing and verification.
+The project uses Pytest for automated testing.
 
-The latest full test suite contains **62 passing tests**.
-
-### Test Coverage
-
-- Dashboard rendering and navigation.
-- Business KPI calculations and baseline validation.
-- Sales, product, and regional analytics.
-- Global dashboard filter behaviour.
-- Product-level profitability calculations.
-- Discount-band and loss-rate calculations.
-- Forecast generation and evaluation.
-- SHAP explanation functionality and additivity.
-- Business recommendation rule triggers and non-triggers.
-- Empty and invalid input handling.
-- Forecast consistency and historical validation.
-
-### Test Organisation
-
-| Test File | Coverage |
-|---|---|
-| `tests/test_dashboard.py` | Dashboard rendering, navigation, filters, and KPIs |
-| `tests/test_analytics.py` | Sales, product, and regional analytics |
-| `tests/test_metrics.py` | Business metrics and baseline validation |
-| `tests/test_forecast.py` | Forecasting functionality and rolling-origin validation |
-| `tests/test_evaluate.py` | Forecast evaluation metrics |
-| `tests/test_rules.py` | Business recommendation rule validation |
-| `tests/test_explain.py` | SHAP explanation functionality |
-
-### Automated Test Results
+### Latest full local test results
 
 | Result | Count |
 |---|---:|
-| Tests collected | 62 |
-| Passed | 62 |
-| Failed | 0 |
-| Skipped | 0 |
+| Tests passed | 180 |
+| Tests failed | 0 |
+| Code coverage | 85% |
 
-Execution time: approximately 16.48 seconds.
+### Fresh-clone verification
 
-### Running Tests
+A fresh clone without the excluded datasets produced:
 
-Run the complete test suite from the project root:
+| Result | Count |
+|---|---:|
+| Tests passed | 127 |
+| Tests skipped | 53 |
+| Tests failed | 0 |
+
+Dataset-dependent tests are skipped when the required local datasets are unavailable.
+
+### Additional verification
+
+- Python syntax validation using `compileall`.
+- Data-quality and raw-data reconciliation tests.
+- Forecast validation and test-integrity checks.
+- Business-rule boundary tests.
+- Mutation testing detected all three deliberately injected defects.
+- GitHub Actions Python Tests and Coverage workflow passed.
+
+### Running tests
 
 ```powershell
 python -m pytest -v -p no:unraisableexception
-Python Syntax Validation
-Validate the application, source modules, and tests:
+```
+
+### Python syntax validation
+
+```powershell
 python -m compileall -q app src tests
-The latest full test execution completed successfully with all 62 tests passing.
-16. Repository Structure
+```
+
+## 16. Repository Structure
+
+```text
 xai-business-decision-platform/
 │
+├── .github/workflows/
+│   └── tests.yml
 ├── .streamlit/
 │   └── config.toml
 │
 ├── app/
-│   ├── __init__.py
 │   ├── app.py
-│   ├── app_backup_day17.py
 │   ├── charts.py
-│   ├── ui.py
 │   ├── services.py
+│   ├── ui.py
 │   └── views/
-│       ├── __init__.py
+│       ├── explainability.py
 │       ├── home.py
 │       ├── overview.py
-│       ├── sales_analytics.py
-│       ├── product_analysis.py
-│       ├── regional_analysis.py
-│       ├── recommendations.py
 │       ├── prediction.py
-│       └── explainability.py
-│
-├── data/
-│   ├── raw/
-│   └── clean/
+│       ├── product_analysis.py
+│       ├── recommendations.py
+│       ├── regional_analysis.py
+│       └── sales_analytics.py
 │
 ├── models/
 │   ├── error_profile.json
@@ -662,133 +710,218 @@ xai-business-decision-platform/
 │   └── sales_model.joblib
 │
 ├── notebooks/
+│   ├── 01_dataset_inspection.ipynb
+│   ├── Day4_Exploratory_Data_Analysis.ipynb
+│   ├── day2_practice.py
+│   ├── day3_indeanalysis.ipynb
+│   ├── day3_practice.py
+│   ├── day7_EDA.ipynb
+│   ├── day8_visualisation.ipynb
+│   ├── day12_ml_baseline.ipynb
+│   ├── day13_model_evaluation.ipynb
+│   ├── day14_model_improvement.ipynb
+│   └── day15_explainability.ipynb
 │
 ├── powerbi/
 │   └── Superstore_Business_Model.pbix
 │
 ├── reports/
-│   └── figures/
-│       ├── app_home.png
-│       ├── app_business_overview.png
-│       ├── app_sales_analytics.png
-│       ├── app_product_analysis.png
-│       ├── app_regional_analysis.png
-│       ├── app_recommendations.png
-│       ├── app_prediction.png
-│       └── app_explainable_ai.png
+│   ├── figures/
+│   ├── architecture.png
+│   ├── data_flow.md
+│   ├── reconciliation.md
+│   ├── model_evaluation.md
+│   ├── model_improvement.md
+│   ├── explainability.md
+│   ├── test_plan.md
+│   └── ...
 │
 ├── sql/
+│   ├── day5_queries.sql
+│   ├── day6_normalisation_queries.sql
+│   └── day6_schema.sql
 │
 ├── src/
-│   ├── __init__.py
-│   ├── build_error_profile.py
 │   ├── clean.py
 │   ├── data.py
-│   ├── discount_bands.py
-│   ├── evaluate.py
-│   ├── explain.py
-│   ├── explainability.py
 │   ├── features.py
+│   ├── train.py
 │   ├── forecast.py
-│   ├── load_to_mysql.py
+│   ├── evaluate.py
+│   ├── validate.py
 │   ├── metrics.py
+│   ├── insights.py
 │   ├── recommendations.py
 │   ├── rules.py
-│   ├── train.py
-│   ├── validate.py
-│   └── visualise.py
+│   ├── explain.py
+│   ├── explainability.py
+│   ├── visualise.py
+│   ├── load_to_mysql.py
+│   └── ...
 │
 ├── tests/
+│   ├── conftest.py
 │   ├── test_analytics.py
 │   ├── test_dashboard.py
-│   ├── test_evaluate.py
-│   ├── test_explain.py
+│   ├── test_data_quality.py
 │   ├── test_forecast.py
+│   ├── test_forecast_validation.py
 │   ├── test_metrics.py
-│   └── test_rules.py
+│   ├── test_prediction.py
+│   ├── test_raw_reconciliation.py
+│   ├── test_rules.py
+│   ├── test_train.py
+│   └── ...
 │
 ├── .env.example
 ├── .gitignore
+├── LICENSE
+├── README.md
 ├── journal.md
 ├── pytest.ini
 ├── requirements.txt
-├── test_environment.py
-└── README.md
-Note: Raw and cleaned datasets are excluded from Git using .gitignore. The local .env file containing database credentials must remain private. Model artifacts are tracked separately in the repository.
-17. Installation and Setup
-Prerequisites
-- Python 3.11 or later
+└── test_environment.py
+```
+
+Raw and cleaned datasets are excluded from Git. Local environment files containing credentials must remain private. Model artifacts are tracked separately in the repository.
+
+## 17. Installation and Setup
+
+### Prerequisites
+
+- Python 3.14.5
 - Git
 - VS Code (recommended)
 - MySQL Server and MySQL Workbench (for database integration)
-Step 1: Clone the Repository
+
+### Step 1: Clone the repository
+
+```powershell
 git clone https://github.com/akilanramesh06-afk/xai-business-decision-platform.git
 cd xai-business-decision-platform
-Step 2: Create and Activate a Virtual Environment
+```
+
+### Step 2: Create and activate a virtual environment
+
+```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-Step 3: Install Dependencies
+```
+
+### Step 3: Install dependencies
+
+```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-Step 4: Configure Environment Variables
-Create a local .env file by copying the example configuration:
+```
+
+### Step 4: Configure environment variables
+
+Create a local `.env` file:
+
+```powershell
 Copy-Item .env.example .env
-Update the database settings in .env:
+```
+
+Configure your local database settings:
+
+```env
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=superstore_db
 DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
-Keep the actual .env file private. Never commit database credentials to GitHub.
-Step 5: Prepare the Dataset
-The raw and cleaned datasets are excluded from GitHub. Obtain the original Sample Superstore CSV dataset and place it at:
-data/raw/Sample - Superstore.csv
-Run the cleaning script:
-python src/clean.py
-The cleaned dataset will be generated at:
-data/clean/superstore_clean.csv
-Step 6: Run the Streamlit Application
-Ensure that the cleaned dataset and tracked model artifacts are available.
-python -m streamlit run app/app.py
-Open the local URL displayed by Streamlit to access the dashboard.
-Step 7: Configure MySQL Integration (Optional)
-Create the database in MySQL:
-CREATE DATABASE superstore_db;
-After configuring the .env file and generating the cleaned dataset, load the data into MySQL:
-python src/load_to_mysql.py
-Step 8: Run Automated Tests
-Run the complete test suite:
-python -m pytest -v -p no:unraisableexception
-Dataset-dependent tests are automatically skipped when the cleaned dataset is unavailable.
+```
 
-The latest verified local test result is 62 passed.
-18. Development Roadmap
-Stage	Work	Status
-1	Project definition and architecture	Completed
-2	Python fundamentals and data analysis	Completed
-3	Data cleaning and validation	Completed
-4	MySQL database design and integration	Completed
-5	Exploratory data analysis and visualisation	Completed
-6	Database normalisation and analytical SQL	Completed
-7	Python–MySQL integration and analytical datasets	Completed
-8	Advanced analysis and feature engineering	Completed
-9	Machine learning and sales forecasting	Completed
-10	Model improvement and rolling-origin evaluation	Completed
-11	Explainable AI using SHAP	Completed
-12	Power BI dashboard development	Completed
-13	Streamlit business decision-support application	Completed
-14	Automated testing and documentation	Completed
-15	Day 18 modular application restructure, analytics pages, filter consistency, UX polish, and final validation	Completed
-19. Future Enhancements
+Keep the actual `.env` file private. Never commit database credentials.
+
+### Step 5: Prepare the dataset
+
+Obtain the [Sample Superstore dataset from Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+
+Place the CSV file at:
+
+```text
+data/raw/Sample - Superstore.csv
+```
+
+Run the cleaning script:
+
+```powershell
+python src/clean.py
+```
+
+The cleaned dataset will be generated at:
+
+```text
+data/clean/superstore_clean.csv
+```
+
+### Step 6: Run the Streamlit application
+
+```powershell
+python -m streamlit run app/app.py
+```
+
+Open the local URL displayed by Streamlit.
+
+### Step 7: Configure MySQL integration (optional)
+
+Create the database:
+
+```sql
+CREATE DATABASE superstore_db;
+```
+
+After configuring `.env` and generating the cleaned dataset, run:
+
+```powershell
+python src/load_to_mysql.py
+```
+
+### Step 8: Run automated tests
+
+```powershell
+python -m pytest -v -p no:unraisableexception
+```
+
+Dataset-dependent tests may be skipped when the required local datasets are unavailable.
+
+## 18. Development Roadmap
+
+| Stage | Work | Status |
+|---|---|---|
+| 1 | Project definition and architecture | Completed |
+| 2 | Python fundamentals and data analysis | Completed |
+| 3 | Data cleaning and validation | Completed |
+| 4 | MySQL database design and integration | Completed |
+| 5 | Exploratory data analysis and visualisation | Completed |
+| 6 | Database normalisation and analytical SQL | Completed |
+| 7 | Python–MySQL integration | Completed |
+| 8 | Advanced analysis and feature engineering | Completed |
+| 9 | Machine learning and sales forecasting | Completed |
+| 10 | Model improvement and rolling-origin evaluation | Completed |
+| 11 | Explainable AI using SHAP | Completed |
+| 12 | Power BI dashboard development | Completed |
+| 13 | Streamlit decision-support application | Completed |
+| 14 | Automated testing and CI | Completed |
+| 15 | Documentation and project verification | In progress |
+
+## 19. Future Enhancements
+
 - Explore advanced forecasting algorithms and compare their performance with Linear Regression.
 - Improve forecasting accuracy for individual Region–Category combinations.
 - Add automated model retraining and performance monitoring.
-- Introduce data quality monitoring and validation pipelines.
+- Introduce data-quality monitoring pipelines.
 - Integrate forecasting outputs into Power BI.
+- Complete independent live MySQL and Power BI reconciliation.
 - Improve application deployment and production infrastructure.
 - Explore additional explainability techniques alongside SHAP.
-20. Learning Outcomes
+
+## 20. Learning Outcomes
+
 This project provides practical experience in:
+
 - Python programming and data manipulation.
 - Data cleaning and validation.
 - Relational database design and normalisation.
@@ -800,12 +933,18 @@ This project provides practical experience in:
 - Model evaluation and chronological validation.
 - Explainable AI and SHAP.
 - Business intelligence and dashboard development.
-- Automated testing.
+- Automated testing and CI.
 - Git and GitHub project management.
-21. Author
-Akilan Ramesh
+
+## 21. Author
+
+**Akilan Ramesh**
+
 Computer Science and Business Systems
 SRM University
-GitHub: akilanramesh06-afk
-Project: XAI Business Decision Platform
+
+GitHub: [akilanramesh06-afk](https://github.com/akilanramesh06-afk)
+
+Project: [XAI Business Decision Platform](https://github.com/akilanramesh06-afk/xai-business-decision-platform)
+
 Focus: Data Analytics | Business Intelligence | Machine Learning | Explainable AI
