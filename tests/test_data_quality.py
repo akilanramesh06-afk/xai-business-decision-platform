@@ -1,7 +1,7 @@
 import pytest
 
 from src.data import load_data
-
+from src.discount_bands import add_discount_band
 
 pytestmark = pytest.mark.requires_data
 
@@ -46,3 +46,54 @@ def test_shipping_days_are_between_zero_and_seven():
     df = load_data()
     shipping_days = (df["Ship Date"] - df["Order Date"]).dt.days
     assert shipping_days.between(0, 7).all()
+
+def test_cleaned_dataset_has_expected_shape():
+    df = load_data()
+    assert df.shape == (9994, 29)
+
+
+def test_postal_codes_have_five_characters():
+    df = load_data()
+    postal_codes = df["Postal Code"].astype("string")
+
+    assert postal_codes.str.len().eq(5).all()
+
+
+def test_text_columns_have_no_mojibake():
+    df = load_data()
+
+    suspicious_patterns = ["�", "Ã", "Â", "â€™", "ðŸ"]
+
+    text_columns = df.select_dtypes(include=["object", "string"])
+
+    for column in text_columns.columns:
+        values = text_columns[column].astype("string")
+
+        for pattern in suspicious_patterns:
+            assert not values.str.contains(
+                pattern,
+                regex=False,
+                na=False
+            ).any(), f"Possible encoding corruption in {column}"
+
+
+def test_discount_band_counts():
+    df = load_data()
+    df = add_discount_band(df)
+
+    expected_counts = {
+        "None": 4798,
+        "Low": 3803,
+        "Mid": 460,
+        "High": 933,
+        "Unknown": 0,
+    }
+
+    actual_counts = (
+        df["Discount_Band"]
+        .value_counts()
+        .reindex(list(expected_counts.keys()), fill_value=0)
+        .to_dict()
+    )
+
+    assert actual_counts == expected_counts

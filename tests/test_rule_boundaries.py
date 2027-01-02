@@ -59,19 +59,6 @@ def test_r3_sales_boundary():
     assert {item["entity"] for item in result} == {"Exact", "Above"}
 
 
-def test_r4_margin_boundary():
-    data = pd.DataFrame({
-        "Sub-Category": ["Zero", "Below", "Exact", "Above"],
-        "sales": [200000, 210000, 220000, 230000],
-        "profit": [0, 8000, 11000, 14000],
-        "margin_pct": [0, 4.99, 5, 5.01],
-    })
-
-    result = rule_r4_high_revenue_low_profit(data, CFG)
-
-    assert {item["entity"] for item in result} == {"Zero", "Below"}
-
-
 
 def test_r4_margin_boundary():
     data = pd.DataFrame({

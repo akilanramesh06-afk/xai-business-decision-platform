@@ -120,3 +120,34 @@ The forecast month is derived dynamically from the latest available historical m
 - Forecast-driven recommendations are subject to model error.
 - The 25% R5 threshold is a practical alert threshold based on historical evaluation, not a guarantee of forecast accuracy.
 - The dataset contains no inventory or stock-level information, so actual inventory allocation and replenishment quantities cannot be determined from these records alone.
+## Rule Boundary Definitions and Test Evidence
+
+The following table documents the exact comparison operators implemented in `src/rules.py`. Boundary tests are maintained in `tests/test_rule_boundaries.py`.
+
+| Rule | Condition | Boundary behaviour |
+|---|---|---|
+| R1 | Profit margin < 0% AND sales >= $40,000 | Exactly $40,000 qualifies. Zero margin does not qualify. |
+| R2 | Loss rate > 80% | Exactly 80% does not qualify. |
+| R3 | Profit margin < 0% AND sales >= $50,000 | Exactly $50,000 qualifies. Zero margin does not qualify. |
+| R4 | Sales > median AND margin >= 0% AND margin < 5% | Sales equal to the median are excluded. Zero margin qualifies. A 5% margin is excluded. |
+| R5 | Absolute forecast change > 25% | Exactly +25% and -25% are excluded. Changes beyond either boundary qualify. |
+
+### Boundary Test Results
+
+- **R1:** Sales of $39,999 are excluded; $40,000 and $40,001 qualify when the margin is negative.
+- **R2:** Loss rates of 79.99% and 80% are excluded; 80.01% qualifies.
+- **R3:** Sales of $49,999 are excluded; $50,000 and $50,001 qualify when the margin is negative.
+- **R4:** A zero margin and 4.99% margin qualify when sales exceed the median. Margins of 5% and 5.01% are excluded.
+- **R5:** Changes of -25.01% and +25.01% qualify. Changes of -25%, -24.99%, +24.99% and +25% are excluded.
+
+### Verification
+
+All five rules have dedicated boundary tests. The tests verify threshold inclusivity, exclusivity and expected recommendation behaviour.
+
+Run the boundary suite using:
+
+```bash
+python -m pytest tests/test_rule_boundaries.py -v
+```
+
+The tests are designed to prevent accidental changes to business-rule thresholds during future development.

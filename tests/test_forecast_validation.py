@@ -126,7 +126,40 @@ def test_make_feature_rows_preserves_feature_order():
 
     assert list(result.columns) == FEATURES
     assert result.shape == (1, len(FEATURES))
+def test_make_feature_rows_supports_reordered_features():
+    rows = make_valid_rows()
 
+    canonical_result = make_feature_rows(rows, FEATURES)
+
+    reordered_features = [
+        "prev_month_sales",
+        "Month_2",
+        "Region_West",
+        "t",
+        "Category_Technology",
+        "Region_East",
+        "Month_3",
+        "Category_Office Supplies",
+        "Region_South",
+        "Month_4",
+        "Month_5",
+        "Month_6",
+        "Month_7",
+        "Month_8",
+        "Month_9",
+        "Month_10",
+        "Month_11",
+        "Month_12",
+    ]
+
+    reordered_result = make_feature_rows(rows, reordered_features)
+
+    assert list(reordered_result.columns) == reordered_features
+
+    pd.testing.assert_frame_equal(
+        reordered_result,
+        canonical_result[reordered_features],
+    )
 
 # forecast_next_month validation tests
 
